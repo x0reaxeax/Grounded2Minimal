@@ -16,6 +16,7 @@ However, in case of multiplayer lobbies, only the LOBBY HOST can use this.**
 
 ## Interfaces
  - **Ugly-ass GUI:** A simple window for convenience and abstraction of command line, copypasted straight out of MS Docs Examples.
+ - **Phone / LAN Web UI:** After inject, the console prints a local URL + access token. Open it on a phone (same Wi-Fi) to spawn items, toggle settings, run cheats, and summon classes. Disable with `[HttpRemote] Enabled=0` in `G2MinimalConfig.ini`.
  - **Broken CLI:** With a hand-half-full of commands.
  - **Chat Commands:** If you don't want to ALT-TAB all the time.
 
@@ -196,6 +197,7 @@ File Index:
 * `UnrealUtils.cpp/hpp` - Misc Unreal Engine helper utilities.
 * `PlayerCache.cpp/hpp` - Caching system.
 * `WinGUI.cpp/hpp` - The GUI "implementation" lol.
+* `HttpRemote.cpp/hpp` - Phone/LAN HTTP remote UI (Winsock server + embedded webpage).
 * `Interpreter.cpp/hpp` - Command line interpreter implementation.
 * `Logging.cpp/hpp` - Logging utilities.
 * `dllmain.cpp` - The main entry and command line interpreter implementation.

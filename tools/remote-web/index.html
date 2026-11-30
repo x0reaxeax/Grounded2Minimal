@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<title>Grounded 2 Remote</title>
+<style>
+:root {
+  --bg:#142016; --panel:#1f2c20; --line:#355039; --text:#eef5ea;
+  --muted:#9aaf96; --accent:#d2b36a; --good:#79b85f; --bad:#d07060;
+  --chip:#2a3b2c; --tap:46px;
+  font-family:"Trebuchet MS", "Segoe UI", sans-serif;
+}
+* { box-sizing:border-box; }
+html,body { margin:0; background:
+  radial-gradient(1200px 600px at 10% -10%, #2a4028 0%, transparent 55%),
+  linear-gradient(165deg, #10180f 0%, #182318 45%, #0d140e 100%);
+  color:var(--text); min-height:100%; }
+body { padding:14px 12px 88px; }
+header h1 { margin:0; font-size:1.4rem; letter-spacing:.02em; }
+header p { margin:4px 0 12px; color:var(--muted); font-size:.9rem; }
+.badges { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.badge { border:1px solid var(--line); background:var(--chip); border-radius:999px; padding:.2rem .6rem; font-size:.75rem; }
+.badge.on { color:var(--good); border-color:var(--good); }
+.badge.off { color:#e7a79c; border-color:var(--bad); }
+.tabs {
+  display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px;
+  position:sticky; top:0; background:rgba(16,24,15,.92); backdrop-filter:blur(8px); z-index:5;
+  padding:6px 0 8px;
+}
+.tab {
+  width:100%; border:1px solid var(--line); background:var(--chip); color:var(--text);
+  border-radius:12px; padding:10px 8px; min-height:var(--tap); font-weight:700; cursor:pointer; font-size:.92rem;
+}
+.tab.active { background:linear-gradient(180deg,#6fa856,#4f7d3d); border-color:transparent; }
+@media (min-width:720px){
+  .tabs { grid-template-columns:repeat(4,1fr); }
+}
+.panel { display:none; }
+.panel.active { display:block; }
+.card {
+  background:rgba(31,44,32,.92); border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:12px;
+}
+.card h2 { margin:0 0 8px; font-size:1rem; color:var(--accent); }
+label { display:block; color:var(--muted); font-size:.78rem; margin:8px 0 4px; }
+select,input,button {
+  width:100%; min-height:var(--tap); border-radius:10px; border:1px solid var(--line);
+  background:#162018; color:var(--text); padding:10px 12px; font-size:1rem;
+}
+button { border:none; background:linear-gradient(180deg,#6fa856,#4f7d3d); font-weight:700; cursor:pointer; }
+button.secondary { background:#314536; border:1px solid var(--line); }
+button.danger { background:linear-gradient(180deg,#c45c4a,#9a3f32); }
+button:active { transform:scale(.98); }
+.subtabs {
+  display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 10px;
+}
+.subtab {
+  flex:1 1 auto; border:1px solid var(--line); background:#182419; color:var(--muted);
+  border-radius:10px; padding:8px 10px; min-height:40px; cursor:pointer; font-weight:650;
+  font-size:.82rem; text-align:center;
+}
+.subtab.active { color:var(--text); border-color:var(--accent); background:#243528; }
+.grid {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+}
+@media (min-width:720px){ .grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.tile {
+  text-align:left; min-height:88px; border-radius:12px; border:1px solid var(--line);
+  background:linear-gradient(180deg,#223526,#182318); padding:10px; display:flex; gap:10px; align-items:center;
+}
+.tile .icon-wrap {
+  width:52px; height:52px; flex:0 0 auto; border-radius:10px; background:#152017; border:1px solid var(--line);
+  display:grid; place-items:center; overflow:hidden;
+}
+.tile .icon-wrap img { width:100%; height:100%; object-fit:contain; image-rendering:auto; background:#0f160f; }
+.tile .icon-fallback {
+  width:100%; height:100%; display:grid; place-items:center; font-weight:800; color:var(--accent); font-size:1.1rem;
+  background:linear-gradient(160deg,#2a3c2c,#172218);
+}
+.tile .text { min-width:0; flex:1; display:flex; flex-direction:column; justify-content:center; gap:4px; }
+.tile .name { font-weight:700; font-size:.92rem; line-height:1.2; }
+.tile .meta { color:var(--muted); font-size:.72rem; }
+.tile.selected { outline:2px solid var(--accent); background:linear-gradient(180deg,#35563a,#223526); }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.toggles { display:grid; gap:8px; }
+.toggle {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  background:#162018; border:1px solid var(--line); border-radius:10px; padding:10px 12px; min-height:var(--tap);
+}
+.switch { width:48px; height:28px; border-radius:999px; background:#445240; position:relative; flex:0 0 auto; }
+.switch::after { content:""; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#eef5ea; transition:.15s; }
+.switch.on { background:var(--good); }
+.switch.on::after { left:23px; }
+.cheats { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.cheats button { font-size:.85rem; min-height:44px; }
+.stickybar {
+  position:fixed; left:0; right:0; bottom:0; padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(12,18,12,.94); border-top:1px solid var(--line); backdrop-filter:blur(10px);
+  display:grid; grid-template-columns:1.2fr .8fr 1.4fr; gap:8px; z-index:20;
+}
+#statusLine { min-height:1.2em; color:var(--muted); font-size:.85rem; margin-top:8px; }
+#statusLine.ok { color:var(--good); }
+#statusLine.err { color:#e7a79c; }
+.empty { color:var(--muted); padding:18px 8px; text-align:center; }
+.hidden { display:none !important; }
+.countbox { display:flex; align-items:center; gap:8px; }
+.countbox input { width:84px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Grounded 2 Remote</h1>
+  <p>Tap a tile â€” no cryptic names required</p>
+</header>
+<div class="badges" id="badges"></div>
+
+<section class="card" id="authBox">
+  <h2>Access token</h2>
+  <label for="apiInput">DLL API base (blank = same origin)</label>
+  <input id="apiInput" autocomplete="off" spellcheck="false" placeholder="http://192.168.x.x:8765"/>
+  <div style="height:8px"></div>
+  <label style="display:flex;align-items:center;gap:8px;color:var(--text)">
+    <input id="offlineToggle" type="checkbox" style="width:auto;min-height:auto"/>
+    Offline mode (use local inventory snapshot)
+  </label>
+  <div style="height:8px"></div>
+  <label for="tokenInput">From the game console</label>
+  <input id="tokenInput" autocomplete="off" spellcheck="false" placeholder="6-character token"/>
+  <div style="height:8px"></div>
+  <button id="saveToken">Save &amp; Connect</button>
+</section>
+
+<nav class="tabs" id="mainTabs">
+  <button class="tab active" data-tab="items">Items</button>
+  <button class="tab" data-tab="summon">Summon</button>
+  <button class="tab" data-tab="cheats">Cheats</button>
+  <button class="tab" data-tab="settings">Settings</button>
+</nav>
+
+<section class="panel active" id="tab-items">
+  <div class="card">
+    <h2>Spawn Items</h2>
+    <label for="player">Give to player</label>
+    <select id="player"></select>
+    <label for="itemSearch">Search</label>
+    <input id="itemSearch" placeholder="Blueberry, ant armor, mint..."/>
+    <div class="subtabs" id="itemCats"></div>
+    <div class="grid" id="itemGrid"></div>
+    <div class="empty hidden" id="itemEmpty">No items in this category</div>
+  </div>
+</section>
+
+<section class="panel" id="tab-summon">
+  <div class="card">
+    <h2>Summon</h2>
+    <p style="margin:0 0 8px;color:var(--muted);font-size:.85rem">Creatures and fun props. Can crash if you summon weird stuff.</p>
+    <label for="summonSearch">Search</label>
+    <input id="summonSearch" placeholder="Ant, juicebox, spider..."/>
+    <div class="subtabs" id="summonCats"></div>
+    <div class="grid" id="summonGrid"></div>
+    <div class="empty hidden" id="summonEmpty">No summons available yet</div>
+  </div>
+</section>
+
+<section class="panel" id="tab-cheats">
+  <div class="card">
+    <h2>Cheats</h2>
+    <div class="cheats" id="cheats"></div>
+  </div>
+</section>
+
+<section class="panel" id="tab-settings">
+  <div class="card">
+    <h2>Settings</h2>
+    <div class="toggles" id="toggles"></div>
+    <div style="height:10px"></div>
+    <div class="row">
+      <button id="refreshBtn" class="secondary">Refresh</button>
+      <button id="buildAllBtn" class="secondary">Build All</button>
+    </div>
+  </div>
+</section>
+
+<div id="statusLine"></div>
+
+<div class="stickybar" id="actionBar">
+  <div class="countbox">
+    <input id="count" type="number" min="1" max="999" value="1" title="Count"/>
+  </div>
+  <button id="clearBtn" class="secondary">Clear</button>
+  <button id="actionBtn">Spawn</button>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+let token = params.get('t') || params.get('token') || localStorage.getItem('g2m_token') || '';
+if (token) localStorage.setItem('g2m_token', token);
+
+// Standalone mode: point at the injected DLL API, or run fully offline from data/inventory.json
+let apiBase = (params.get('api') || localStorage.getItem('g2m_api') || '').replace(/\/$/, '');
+if (apiBase) localStorage.setItem('g2m_api', apiBase);
+let offlineMode = params.get('offline') === '1' || params.get('offline') === 'true' || localStorage.getItem('g2m_offline') === '1';
+let inventoryCache = null;
+
+async function loadInventory() {
+  if (inventoryCache) return inventoryCache;
+  const res = await fetch('data/inventory.json');
+  if (!res.ok) throw new Error('Failed to load data/inventory.json');
+  inventoryCache = await res.json();
+  return inventoryCache;
+}
+
+function resolveIconUrl(id, label) {
+  const inv = inventoryCache;
+  const mapped = inv && inv.icons && inv.icons[id];
+  if (mapped) {
+    if (/^https?:\/\//i.test(mapped)) return mapped;
+    return 'https://static.metaforge.app/grounded2/icons/items/' + mapped;
+  }
+  if (label) {
+    const file = String(label).replace(/\s+/g, '_').replace(/[?"']/g, '') + '.png';
+    return 'https://grounded.wiki.gg/images/' + encodeURIComponent(file);
+  }
+  return '';
+}
+
+const ITEM_CAT_ORDER = ['Weapons & Tools','Armor','Trinkets','Healing','Food & Drink','Resources','Upgrades','Bestiary','Other'];
+const SUMMON_CAT_ORDER = ['Creatures','Bosses','Fun','Other'];
+const NOISE = /(GOAP|Component|Manager|Convo|Camera|Equippable|Anim|PostProcess|Widget|WBP_|Settings|Teleporter|Damage|Spline|Speaker|Blocker|Arena|Door|StandIn|Watch|Meat_Prop|Sticky|Silk|IK_|Nav|Buggy$|DeadBug|Part_|Leg_|Head_|Body_|Abdomen|Death|AI_|VFX_|UGC_|Trigger_|Hazard_|Loot)/i;
+const CREATURE_RE = /(Ant|Aphid|Bee|Bombardier|Butterfly|Caterpillar|Centipede|Cockroach|Firefly|Gnat|Grub|Ladybug|Larva|Mantis|Mite|Mosquito|Roach|Roly|RustBeetle|Scorpion|Snail|Spider|Stink|Termite|Tick|Wasp|WaterFlea|Weevil|Wolf|Wooly|ORC|Orc)/i;
+
+let itemMap = {};          // id -> [label, category]
+let summonDefs = [];       // curated
+let availableItems = new Set();
+let availableClasses = new Set();
+let selectedItem = null;
+let selectedSummon = null;
+let itemCat = 'Weapons & Tools';
+let summonCat = 'Creatures';
+let activeTab = 'items';
+
+const $ = (id) => document.getElementById(id);
+const statusLine = $('statusLine');
+
+function setStatus(msg, ok) {
+  statusLine.textContent = msg || '';
+  statusLine.className = ok === true ? 'ok' : (ok === false ? 'err' : '');
+}
+
+function authHeaders() {
+  const h = { 'Content-Type': 'application/json' };
+  if (token) h['X-G2M-Token'] = token;
+  return h;
+}
+function withToken(path) {
+  if (!token) return path;
+  return path + (path.includes('?') ? '&' : '?') + 't=' + encodeURIComponent(token);
+}
+function apiUrl(path) {
+  if (!apiBase) return path;
+  if (/^https?:\/\//i.test(path)) return path;
+  return apiBase + path;
+}
+async function api(path, opts={}) {
+  if (offlineMode) return mockApi(path, opts);
+  const res = await fetch(withToken(apiUrl(path)), { ...opts, headers: { ...authHeaders(), ...(opts.headers||{}) } });
+  const text = await res.text();
+  let data = {};
+  let parseOk = false;
+  try { data = JSON.parse(text); parseOk = true; } catch {}
+  if (res.status === 401) { $('authBox').classList.remove('hidden'); throw new Error('Unauthorized - enter access token'); }
+  if (res.status === 403) throw new Error((data && data.error) || 'Host authority required - you must be the session host');
+  if (!res.ok) throw new Error((data && data.error) || ('HTTP ' + res.status));
+  if (!parseOk) {
+    // Corrupted DLL catalog JSON (embedded newlines) used to wipe categories → everything "Other".
+    if (path.indexOf('/api/catalog') >= 0) {
+      const inv = await loadInventory();
+      return { ok:true, items: inv.items || {}, summons: inv.summons || [], fallback:true };
+    }
+    throw new Error('Invalid JSON from ' + path);
+  }
+  if (data.ok === false) throw new Error((data && data.error) || ('HTTP ' + res.status));
+  return data;
+}
+
+// Limit concurrent wiki-icon fetches so they don't jam the remote server.
+const ICON_MAX_INFLIGHT = 3;
+let iconInflight = 0;
+const iconWaiters = [];
+function acquireIconSlot() {
+  if (iconInflight < ICON_MAX_INFLIGHT) { iconInflight++; return Promise.resolve(); }
+  return new Promise((resolve) => iconWaiters.push(resolve));
+}
+function releaseIconSlot() {
+  const next = iconWaiters.shift();
+  if (next) next();
+  else iconInflight = Math.max(0, iconInflight - 1);
+}
+
+function friendlyFromId(id) {
+  let s = String(id || '').replace(/_C$/,'');
+  s = s.replace(/^BP_/, '').replace(/_Augusta/g,'').replace(/_BASE|_Base/g,'');
+  s = s.replace(/_/g,' ');
+  s = s.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/([A-Za-z])([0-9])/g,'$1 $2');
+  return s.replace(/\s+/g,' ').trim() || id;
+}
+
+function attachWikiIcon(imgEl, fallbackEl, label, id) {
+  const showFallback = () => {
+    imgEl.style.display = 'none';
+    fallbackEl.style.display = 'grid';
+    fallbackEl.textContent = (label || '?').trim().charAt(0).toUpperCase() || '?';
+  };
+  showFallback();
+  if (offlineMode) {
+    const url = resolveIconUrl(id, label);
+    if (!url) return;
+    imgEl.onload = () => { fallbackEl.style.display = 'none'; imgEl.style.display = 'block'; };
+    imgEl.onerror = showFallback;
+    imgEl.src = url;
+    return;
+  }
+  const qs = [];
+  if (id) qs.push('id=' + encodeURIComponent(id));
+  if (label) qs.push('name=' + encodeURIComponent(label));
+  if (!qs.length) return;
+  acquireIconSlot().then(() =>
+    fetch(withToken(apiUrl('/api/wiki-icon?' + qs.join('&'))))
+      .then(async (res) => {
+        if (!res.ok) return;
+        if ((res.headers.get('X-G2M-Icon') || '') === 'missing') return;
+        const blob = await res.blob();
+        if (!blob || blob.size < 32) return;
+        imgEl.onload = () => { fallbackEl.style.display = 'none'; imgEl.style.display = 'block'; };
+        imgEl.onerror = showFallback;
+        imgEl.src = URL.createObjectURL(blob);
+      })
+      .catch(() => {})
+      .finally(releaseIconSlot)
+  );
+}
+function makeTile(label, meta, selected, id) {
+  const btn = document.createElement('button');
+  btn.className = 'tile' + (selected ? ' selected' : '');
+  btn.innerHTML = '<div class="icon-wrap"><img alt="" style="display:none"/><div class="icon-fallback"></div></div><div class="text"><div class="name"></div><div class="meta"></div></div>';
+  btn.querySelector('.name').textContent = label;
+  btn.querySelector('.meta').textContent = meta;
+  attachWikiIcon(btn.querySelector('img'), btn.querySelector('.icon-fallback'), label, id);
+  return btn;
+}
+
+function normalizeCat(cat) {
+  const c = String(cat || '').replace(/[\r\n]+/g, '').trim();
+  return c || 'Other';
+}
+function entryLabel(hit) {
+  if (!hit) return '';
+  if (Array.isArray(hit)) return hit[0] || '';
+  if (typeof hit === 'object') return hit.label || hit.name || '';
+  return '';
+}
+function entryCategory(hit) {
+  if (!hit) return 'Other';
+  if (Array.isArray(hit)) return normalizeCat(hit[1]);
+  if (typeof hit === 'object') return normalizeCat(hit.category);
+  return 'Other';
+}
+function itemMeta(id) {
+  const hit = itemMap[id];
+  if (hit) return { id, label: entryLabel(hit) || friendlyFromId(id), category: entryCategory(hit) };
+  return { id, label: friendlyFromId(id), category: 'Other' };
+}
+
+function classifySummon(id) {
+  const curated = summonDefs.find(s => s.id === id);
+  if (curated) return curated;
+  if (NOISE.test(id)) return null;
+  if (/Juicebox|JuiceBox|Basketball/i.test(id)) return { id, label: friendlyFromId(id), category: 'Fun' };
+  if (/Boss|SubjectV|Tarantula|Queen|Brood|Lizard/i.test(id)) return { id, label: friendlyFromId(id), category: 'Bosses' };
+  if (CREATURE_RE.test(id)) return { id, label: friendlyFromId(id), category: 'Creatures' };
+  return null;
+}
+
+function fillSelect(sel, items, valueKey, labelKey) {
+  const prev = sel.value;
+  sel.innerHTML = '';
+  for (const it of items) {
+    const opt = document.createElement('option');
+    if (typeof it === 'string') { opt.value = it; opt.textContent = it; }
+    else { opt.value = it[valueKey]; opt.textContent = it[labelKey]; }
+    sel.appendChild(opt);
+  }
+  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+}
+
+function renderBadges(status) {
+  const el = $('badges'); el.innerHTML = '';
+  const host = document.createElement('span');
+  host.className = 'badge ' + (status.host ? 'on' : 'off');
+  host.textContent = status.host ? 'HOST' : 'CLIENT';
+  el.appendChild(host);
+  const run = document.createElement('span');
+  run.className = 'badge on';
+  run.textContent = 'REMOTE :' + (status.port || '');
+  el.appendChild(run);
+}
+
+function renderToggles(settings) {
+  const defs = [
+    { key:'globalCheatMode', label:'Global Cheat Mode' },
+    { key:'buildAnywhere', label:'Build Anywhere' },
+    { key:'handyGnat', label:'Handy Gnat' },
+    { key:'autoCompleteBuildings', label:'Auto-complete Buildings' },
+    { key:'buildingIntegrity', label:'Building Integrity' },
+  ];
+  const root = $('toggles'); root.innerHTML = '';
+  for (const def of defs) {
+    const row = document.createElement('div'); row.className = 'toggle';
+    const label = document.createElement('span'); label.textContent = def.label;
+    const sw = document.createElement('div'); sw.className = 'switch' + (settings[def.key] ? ' on' : '');
+    sw.onclick = async () => {
+      try {
+        const next = !sw.classList.contains('on');
+        const data = await api('/api/settings', { method:'POST', body: JSON.stringify({ key: def.key, value: next }) });
+        renderToggles(data.settings || {});
+        renderBadges(data);
+        setStatus(def.label + ' -> ' + (next ? 'ON' : 'OFF'), true);
+      } catch (e) { setStatus(e.message, false); }
+    };
+    row.append(label, sw); root.appendChild(row);
+  }
+}
+
+function renderSubtabs(root, order, present, active, onPick) {
+  root.innerHTML = '';
+  for (const cat of order) {
+    if (!present.has(cat)) continue;
+    const btn = document.createElement('button');
+    btn.className = 'subtab' + (cat === active ? ' active' : '');
+    btn.textContent = cat;
+    btn.onclick = () => onPick(cat);
+    root.appendChild(btn);
+  }
+}
+
+function visibleItems() {
+  const q = $('itemSearch').value.trim().toLowerCase();
+  const list = [];
+  for (const id of availableItems) {
+    const meta = itemMeta(id);
+    if (meta.category !== itemCat) continue;
+    if (q && !(meta.label.toLowerCase().includes(q) || id.toLowerCase().includes(q))) continue;
+    list.push(meta);
+  }
+  list.sort((a,b) => a.label.localeCompare(b.label));
+  return list;
+}
+
+function visibleSummons() {
+  const q = $('summonSearch').value.trim().toLowerCase();
+  const map = new Map();
+  for (const def of summonDefs) {
+    if (availableClasses.has(def.id)) map.set(def.id, def);
+  }
+  for (const id of availableClasses) {
+    if (map.has(id)) continue;
+    const def = classifySummon(id);
+    if (def) map.set(id, def);
+  }
+  const list = [...map.values()].filter(s => {
+    if (s.category !== summonCat) return false;
+    if (q && !(s.label.toLowerCase().includes(q) || s.id.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  list.sort((a,b) => a.label.localeCompare(b.label));
+  return list;
+}
+
+function renderItemGrid() {
+  const present = new Set();
+  for (const id of availableItems) present.add(itemMeta(id).category);
+  if (!present.has(itemCat)) itemCat = ITEM_CAT_ORDER.find(c => present.has(c)) || 'Other';
+  renderSubtabs($('itemCats'), ITEM_CAT_ORDER, present, itemCat, (cat) => { itemCat = cat; renderItemGrid(); });
+
+  const grid = $('itemGrid'); grid.innerHTML = '';
+  const list = visibleItems();
+  $('itemEmpty').classList.toggle('hidden', list.length > 0);
+  for (const it of list) {
+    const btn = makeTile(it.label, it.category, selectedItem && selectedItem.id === it.id, it.id);
+    btn.onclick = () => {
+      selectedItem = it;
+      selectedSummon = null;
+      updateActionBar();
+      renderItemGrid();
+      renderSummonGrid();
+    };
+    grid.appendChild(btn);
+  }
+}
+
+function renderSummonGrid() {
+  const all = [];
+  const present = new Set();
+  const map = new Map();
+  for (const def of summonDefs) if (availableClasses.has(def.id)) map.set(def.id, def);
+  for (const id of availableClasses) {
+    if (map.has(id)) continue;
+    const def = classifySummon(id);
+    if (def) map.set(id, def);
+  }
+  for (const s of map.values()) { all.push(s); present.add(s.category); }
+  if (!present.has(summonCat)) summonCat = SUMMON_CAT_ORDER.find(c => present.has(c)) || 'Creatures';
+  renderSubtabs($('summonCats'), SUMMON_CAT_ORDER, present, summonCat, (cat) => { summonCat = cat; renderSummonGrid(); });
+
+  const grid = $('summonGrid'); grid.innerHTML = '';
+  const list = visibleSummons();
+  $('summonEmpty').classList.toggle('hidden', list.length > 0);
+  for (const it of list) {
+    const btn = makeTile(it.label, it.category, selectedSummon && selectedSummon.id === it.id, it.id);
+    btn.onclick = () => {
+      selectedSummon = it;
+      selectedItem = null;
+      updateActionBar();
+      renderSummonGrid();
+      renderItemGrid();
+    };
+    grid.appendChild(btn);
+  }
+}
+
+function updateActionBar() {
+  const btn = $('actionBtn');
+  if (activeTab === 'summon' || selectedSummon) {
+    btn.textContent = selectedSummon ? ('Summon ' + selectedSummon.label) : 'Summon';
+    btn.className = selectedSummon ? 'danger' : '';
+    $('count').disabled = true;
+  } else {
+    btn.textContent = selectedItem ? ('Spawn ' + selectedItem.label) : 'Spawn';
+    btn.className = '';
+    $('count').disabled = false;
+  }
+}
+
+function setTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
+  if (tab === 'summon') { selectedItem = null; }
+  if (tab === 'items') { selectedSummon = null; }
+  updateActionBar();
+}
+
+
+async function mockApi(path, opts={}) {
+  const inv = await loadInventory();
+  const q = path.indexOf('?');
+  const route = q >= 0 ? path.slice(0, q) : path;
+  const method = (opts.method || 'GET').toUpperCase();
+  if (route === '/api/status') {
+    return { ok:true, host:true, port:0, offline:true, settings: inv.settingsDefaults || {} };
+  }
+  if (route === '/api/players') {
+    return { ok:true, players:[{ id:1, name:'Offline Player', host:true }] };
+  }
+  if (route === '/api/catalog') {
+    return { ok:true, items: inv.items || {}, summons: inv.summons || [] };
+  }
+  if (route === '/api/items') {
+    const ids = inv.itemIds || Object.keys(inv.items || {});
+    return { ok:true, table:'Table_AllItems', items: ids };
+  }
+  if (route === '/api/classes') {
+    return { ok:true, classes: inv.classes || [] };
+  }
+  if (route === '/api/cheats') {
+    return { ok:true, cheats: inv.cheats || [] };
+  }
+  if (route === '/api/tables') {
+    return { ok:true, tables:[{ name:'Table_AllItems', count:(inv.itemIds||[]).length }] };
+  }
+  if (method === 'POST' && (route === '/api/spawn' || route === '/api/summon' || route === '/api/cheat' || route === '/api/settings')) {
+    const body = {};
+    try { Object.assign(body, JSON.parse(opts.body || '{}')); } catch {}
+    if (route === '/api/settings') {
+      const settings = Object.assign({}, inv.settingsDefaults || {});
+      if (body.key) settings[body.key] = !!body.value;
+      inv.settingsDefaults = settings;
+      return { ok:true, host:true, port:0, offline:true, settings };
+    }
+    return { ok:true, offline:true, mocked:true };
+  }
+  throw new Error('Offline mock has no handler for ' + route);
+}
+async function refreshAll() {
+  setStatus('Loading...');
+  if (offlineMode) inventoryCache = null; // reload snapshot after edits
+  const [status, players, items, classes, cheats, catalog] = await Promise.all([
+    api('/api/status'),
+    api('/api/players'),
+    api('/api/items?table=Table_AllItems&q='),
+    api('/api/classes?q='),
+    api('/api/cheats'),
+    api('/api/catalog'),
+  ]);
+  itemMap = catalog.items || {};
+  summonDefs = catalog.summons || [];
+  // If live catalog came back empty/broken, use the local snapshot so categories still work.
+  if (!itemMap || !Object.keys(itemMap).length) {
+    try {
+      const inv = await loadInventory();
+      itemMap = inv.items || {};
+      if (!summonDefs.length) summonDefs = inv.summons || [];
+    } catch {}
+  }
+  availableItems = new Set(items.items || []);
+  availableClasses = new Set(classes.classes || []);
+
+  renderBadges(status);
+  renderToggles(status.settings || {});
+  fillSelect($('player'), (players.players || []).map(p => ({
+    id: String(p.id),
+    label: p.name + ' (#' + p.id + (p.host ? ', host' : '') + ')'
+  })), 'id', 'label');
+
+  const cheatRoot = $('cheats'); cheatRoot.innerHTML = '';
+  for (const c of (cheats.cheats || [])) {
+    const btn = document.createElement('button');
+    btn.textContent = c.label;
+    btn.onclick = async () => {
+      try {
+        await api('/api/cheat', { method:'POST', body: JSON.stringify({ id: c.id }) });
+        setStatus(c.label + ' OK', true);
+      } catch (e) { setStatus(e.message, false); }
+    };
+    cheatRoot.appendChild(btn);
+  }
+
+  renderItemGrid();
+  renderSummonGrid();
+  updateActionBar();
+  // Keep connection settings visible in standalone so API/offline can be changed anytime.
+  setStatus((offlineMode ? 'Offline - ' : 'Ready - ') + availableItems.size + ' items, ' + availableClasses.size + ' classes', true);
+}
+
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => setTab(t.dataset.tab));
+$('itemSearch').oninput = () => renderItemGrid();
+$('summonSearch').oninput = () => renderSummonGrid();
+$('clearBtn').onclick = () => { selectedItem = null; selectedSummon = null; renderItemGrid(); renderSummonGrid(); updateActionBar(); setStatus('Selection cleared'); };
+$('actionBtn').onclick = async () => {
+  try {
+    if (selectedSummon || activeTab === 'summon') {
+      if (!selectedSummon) { setStatus('Pick something to summon', false); return; }
+      await api('/api/summon', { method:'POST', body: JSON.stringify({ className: selectedSummon.id }) });
+      setStatus('Summoned ' + selectedSummon.label, true);
+      return;
+    }
+    if (!selectedItem) { setStatus('Pick an item first', false); return; }
+    const body = {
+      playerId: parseInt($('player').value, 10),
+      table: 'Table_AllItems',
+      item: selectedItem.id,
+      count: parseInt($('count').value, 10) || 1
+    };
+    await api('/api/spawn', { method:'POST', body: JSON.stringify(body) });
+    setStatus('Spawned ' + body.count + 'x ' + selectedItem.label, true);
+  } catch (e) { setStatus(e.message, false); }
+};
+$('apiInput').value = apiBase;
+$('offlineToggle').checked = offlineMode;
+$('tokenInput').value = token;
+$('saveToken').onclick = () => {
+  token = $('tokenInput').value.trim();
+  apiBase = $('apiInput').value.trim().replace(/\/$/, '');
+  offlineMode = $('offlineToggle').checked;
+  localStorage.setItem('g2m_token', token);
+  localStorage.setItem('g2m_api', apiBase);
+  localStorage.setItem('g2m_offline', offlineMode ? '1' : '0');
+  const url = new URL(location.href);
+  if (token) url.searchParams.set('t', token); else url.searchParams.delete('t');
+  if (apiBase) url.searchParams.set('api', apiBase); else url.searchParams.delete('api');
+  if (offlineMode) url.searchParams.set('offline', '1'); else url.searchParams.delete('offline');
+  history.replaceState(null, '', url.toString());
+  refreshAll().catch(e => setStatus(e.message, false));
+};
+$('refreshBtn').onclick = () => refreshAll().catch(e => setStatus(e.message, false));
+$('buildAllBtn').onclick = async () => {
+  try {
+    await api('/api/cheat', { method:'POST', body: JSON.stringify({ id: 'BuildAllBuildings' }) });
+    setStatus('Build All queued', true);
+  } catch (e) { setStatus(e.message, false); }
+};
+
+$('authBox').classList.remove('hidden');
+if ($('apiInput')) $('apiInput').value = apiBase;
+if ($('offlineToggle')) $('offlineToggle').checked = offlineMode;
+if ($('tokenInput')) $('tokenInput').value = token;
+refreshAll().catch(e => { $('authBox').classList.remove('hidden'); setStatus(e.message, false); });
+</script>
+</body>
+</html>

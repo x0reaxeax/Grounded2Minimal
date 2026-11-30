@@ -1,0 +1,575 @@
+{"id":"ArrowBomb","source":"wiki.gg","new":"Bomb Arrow","old":"Arrow Bomb","category":"Weapons \u0026 Tools","file":"Bomb_Arrow.png"}
+{"id":"ArrowLips","source":"wiki.gg","new":"Lil Black Helm","old":"Arrow Lips","category":"Weapons \u0026 Tools","file":"Lil_Black_Helm.png"}
+{"id":"ArrowSplinterGas","source":"wiki.gg","new":"Super Gas Arrow","old":"Arrow Splinter Gas","category":"Weapons \u0026 Tools","file":"Super_Gas_Arrow.png"}
+{"id":"ArrowSplinterPoison","source":"wiki.gg","new":"Splinter Arrow","old":"Arrow Splinter Poison","category":"Weapons \u0026 Tools","file":"Splinter_Arrow.png"}
+{"id":"BasketballPupa","source":"wiki.gg","new":"Pupa Basketball","old":"Basketball Pupa","category":"Weapons \u0026 Tools","file":"Pupa_Basketball.png"}
+{"id":"BombSour","source":"wiki.gg","new":"O.R.C. Disruption Bomb","old":"Bomb Sour","category":"Weapons \u0026 Tools","file":"O.R.C._Disruption_Bomb.png"}
+{"id":"BombSourUnique","source":"wiki.gg","new":"O.R.C. Disruption Bomb","old":"Bomb Sour Unique","category":"Weapons \u0026 Tools","file":"O.R.C._Disruption_Bomb.png"}
+{"id":"ShieldBombardier","source":"wiki.gg","new":"Bombuckler","old":"Bombuckler","category":"Weapons \u0026 Tools","file":"Bombuckler.png"}
+{"id":"BowCricketUnique","source":"wiki.gg","new":"Insect Bow","old":"Bow Cricket Unique","category":"Weapons \u0026 Tools","file":"Insect_Bow.png"}
+{"id":"BowSpiderOrbUnique","source":"wiki.gg","new":"Spider Chunk","old":"Bow Spider Orb Unique","category":"Weapons \u0026 Tools","file":"Spider_Chunk.png"}
+{"id":"BowTarantula","source":"wiki.gg","new":"Spider Fang","old":"Bow Tarantula","category":"Weapons \u0026 Tools","file":"Spider_Fang.png"}
+{"id":"BowTierDisplay","source":"wiki.gg","new":"Insect Bow","old":"Bow Tier Display","category":"Weapons \u0026 Tools","file":"Insect_Bow.png"}
+{"id":"CanteenCharcoal","source":"wiki.gg","new":"Charcoal Canteen","old":"Canteen Charcoal","category":"Weapons \u0026 Tools","file":"Charcoal_Canteen.png"}
+{"id":"ShieldAntRed","source":"wiki.gg","new":"Crimson Buckler","old":"Crimson Buckler","category":"Weapons \u0026 Tools","file":"Crimson_Buckler.png"}
+{"id":"SwordAntRed","source":"wiki.gg","new":"Crimson Saber","old":"Crimson Saber","category":"Weapons \u0026 Tools","file":"Crimson_Saber.png"}
+{"id":"ArrowEMP","source":"wiki.gg","new":"Disruptor Arrow","old":"Disruptor Arrow","category":"Weapons \u0026 Tools","file":"Disruptor_Arrow.png"}
+{"id":"DivingLantern","source":"wiki.gg","new":"Slime Lantern","old":"Diving Lantern","category":"Weapons \u0026 Tools","file":"Slime_Lantern.png"}
+{"id":"ArrowCrow","source":"wiki.gg","new":"Feather Arrow","old":"Feather Arrow","category":"Weapons \u0026 Tools","file":"Feather_Arrow.png"}
+{"id":"FlareCharcoal","source":"wiki.gg","new":"Flare","old":"Flare Charcoal","category":"Weapons \u0026 Tools","file":"Flare.png"}
+{"id":"ArrowGas","source":"wiki.gg","new":"Gas Arrow","old":"Gas Arrow","category":"Weapons \u0026 Tools","file":"Gas_Arrow.png"}
+{"id":"GlowStickGreen","source":"wiki.gg","new":"Glow Goo","old":"Glow Stick Green","category":"Weapons \u0026 Tools","file":"Glow_Goo.png"}
+{"id":"GlowStickPurple","source":"wiki.gg","new":"Glow Goo","old":"Glow Stick Purple","category":"Weapons \u0026 Tools","file":"Glow_Goo.png"}
+{"id":"Popsickle","source":"wiki.gg","new":"Ice Sickles","old":"Ice Sickles","category":"Weapons \u0026 Tools","file":"Ice_Sickles.png"}
+{"id":"ShieldLadybug","source":"wiki.gg","new":"Ladyguard","old":"Ladyguard","category":"Weapons \u0026 Tools","file":"Ladyguard.png"}
+{"id":"SpearLarva","source":"wiki.gg","new":"Larvalance","old":"Larvalance","category":"Weapons \u0026 Tools","file":"Larvalance.png"}
+{"id":"MantisBlade","source":"wiki.gg","new":"Mantis Blade","old":"Mantis Blade","category":"Weapons \u0026 Tools","file":"Mantis_Blade.png"}
+{"id":"ArrowMint","source":"wiki.gg","new":"Mint Arrow","old":"Mint Arrow","category":"Weapons \u0026 Tools","file":"Mint_Arrow.png"}
+{"id":"FistsMitey","source":"wiki.gg","new":"Mitey Claws","old":"Mitey Claws","category":"Weapons \u0026 Tools","file":"Mitey_Claws.png"}
+{"id":"MoldGlow","source":"wiki.gg","new":"Slime Mold Stalk","old":"Mold Glow","category":"Weapons \u0026 Tools","file":"Slime_Mold_Stalk.png"}
+{"id":"RapierMosquito","source":"wiki.gg","new":"Mosquito Needle","old":"Mosquito Needle","category":"Weapons \u0026 Tools","file":"Mosquito_Needle.png"}
+{"id":"FistsNorthern","source":"wiki.gg","new":"Northern Shredders","old":"Northern Shredders","category":"Weapons \u0026 Tools","file":"Northern_Shredders.png"}
+{"id":"Spear","source":"wiki.gg","new":"Pebblet Spear","old":"Pebblet Spear","category":"Weapons \u0026 Tools","file":"Pebblet_Spear.png"}
+{"id":"ArrowPollen","source":"wiki.gg","new":"Pollen Arrow","old":"Pollen Arrow","category":"Weapons \u0026 Tools","file":"Pollen_Arrow.png"}
+{"id":"AntClub","source":"wiki.gg","new":"Red Ant Club","old":"Red Ant Club","category":"Weapons \u0026 Tools","file":"Red_Ant_Club.png"}
+{"id":"CockroachClub","source":"wiki.gg","new":"Roach Club","old":"Roach Club","category":"Weapons \u0026 Tools","file":"Roach_Club.png"}
+{"id":"ArrowSalt","source":"wiki.gg","new":"Salt Arrow","old":"Salty Arrow","category":"Weapons \u0026 Tools","file":"Salt_Arrow.png"}
+{"id":"ShieldAntBlack","source":"wiki.gg","new":"Black Ant Shield","old":"Shield Ant Black","category":"Weapons \u0026 Tools","file":"Black_Ant_Shield.png"}
+{"id":"ShieldLadybugUnique","source":"wiki.gg","new":"Ladybird Shield","old":"Shield Ladybug Unique","category":"Weapons \u0026 Tools","file":"Ladybird_Shield.png"}
+{"id":"ShieldShellShocker","source":"wiki.gg","new":"Ladybird Shield","old":"Shield Shell Shocker","category":"Weapons \u0026 Tools","file":"Ladybird_Shield.png"}
+{"id":"ArrowSour","source":"wiki.gg","new":"Sour Arrow","old":"Sour Arrow","category":"Weapons \u0026 Tools","file":"Sour_Arrow.png"}
+{"id":"SpearLarvaUnique","source":"wiki.gg","new":"Larva Blade","old":"Spear Larva Unique","category":"Weapons \u0026 Tools","file":"Larva_Blade.png"}
+{"id":"SpearTier3","source":"wiki.gg","new":"Rusty Spear","old":"Spear Tier 3","category":"Weapons \u0026 Tools","file":"Rusty_Spear.png"}
+{"id":"ArrowSpicy","source":"wiki.gg","new":"Spicy Arrow","old":"Spicy Arrow","category":"Weapons \u0026 Tools","file":"Spicy_Arrow.png"}
+{"id":"BowSpiderOrb","source":"wiki.gg","new":"Spider Stringer","old":"Spider Stringer","category":"Weapons \u0026 Tools","file":"Spider_Stringer.png"}
+{"id":"BombEMP","source":"wiki.gg","new":"Splatburst","old":"Splatburst","category":"Weapons \u0026 Tools","file":"Splatburst.png"}
+{"id":"ArrowSplinter","source":"wiki.gg","new":"Splinter Arrow","old":"Splinter Arrow","category":"Weapons \u0026 Tools","file":"Splinter_Arrow.png"}
+{"id":"Bow","source":"wiki.gg","new":"Sprig Bow","old":"Sprig Bow","category":"Weapons \u0026 Tools","file":"Sprig_Bow.png"}
+{"id":"StaffSourTier3","source":"wiki.gg","new":"Sour Staff","old":"Staff Sour Tier 3","category":"Weapons \u0026 Tools","file":"Sour_Staff.png"}
+{"id":"StaffSourTier3Unique","source":"wiki.gg","new":"Sour Staff","old":"Staff Sour Tier 3Unique","category":"Weapons \u0026 Tools","file":"Sour_Staff.png"}
+{"id":"StaffSpicyTier2Unique","source":"wiki.gg","new":"Spicy Staff","old":"Staff Spicy Tier 2Unique","category":"Weapons \u0026 Tools","file":"Spicy_Staff.png"}
+{"id":"BombSticky","source":"wiki.gg","new":"Bomb Arrow","old":"Sticky Bomb","category":"Weapons \u0026 Tools","file":"Bomb_Arrow.png"}
+{"id":"SpearTier2","source":"wiki.gg","new":"Stinger Spear","old":"Stinger Spear","category":"Weapons \u0026 Tools","file":"Stinger_Spear.png"}
+{"id":"SwordAntBlack","source":"wiki.gg","new":"Black Ant Sword","old":"Sword Ant Black","category":"Weapons \u0026 Tools","file":"Black_Ant_Sword.png"}
+{"id":"SwordAntRedUnique","source":"wiki.gg","new":"Black Ant Sword","old":"Sword Ant Red Unique","category":"Weapons \u0026 Tools","file":"Black_Ant_Sword.png"}
+{"id":"TorchCharcoal","source":"wiki.gg","new":"Charcoal Torch","old":"Torch Charcoal","category":"Weapons \u0026 Tools","file":"Charcoal_Torch.png"}
+{"id":"TurretAmmoBomb","source":"wiki.gg","new":"Acorn Turret","old":"Turret Ammo Bomb","category":"Weapons \u0026 Tools","file":"Acorn_Turret.png"}
+{"id":"TurretAmmoCharcoal","source":"wiki.gg","new":"Burny Rounds","old":"Turret Ammo Charcoal","category":"Weapons \u0026 Tools","file":"Burny_Rounds.png"}
+{"id":"TurretAmmoDisplay","source":"wiki.gg","new":"Acorn Turret","old":"Turret Ammo Display","category":"Weapons \u0026 Tools","file":"Acorn_Turret.png"}
+{"id":"TurretAmmoFirework","source":"wiki.gg","new":"Acorn Turret","old":"Turret Ammo Firework","category":"Weapons \u0026 Tools","file":"Acorn_Turret.png"}
+{"id":"TurretAmmoPollen","source":"wiki.gg","new":"Pollen Turret","old":"Turret Ammo Pollen","category":"Weapons \u0026 Tools","file":"Pollen_Turret.png"}
+{"id":"TurretAmmoRock","source":"wiki.gg","new":"Acorn Turret","old":"Turret Ammo Rock","category":"Weapons \u0026 Tools","file":"Acorn_Turret.png"}
+{"id":"TurretAmmoSap","source":"wiki.gg","new":"Sappy Rounds","old":"Turret Ammo Sap","category":"Weapons \u0026 Tools","file":"Sappy_Rounds.png"}
+{"id":"TurretAmmoThistle","source":"wiki.gg","new":"Pointy Rounds","old":"Turret Ammo Thistle","category":"Weapons \u0026 Tools","file":"Pointy_Rounds.png"}
+{"id":"UnqiueTazTArm","source":"wiki.gg","new":"RUZ.T","old":"Unqiue Taz TArm","category":"Weapons \u0026 Tools","file":"RUZ.T.png"}
+{"id":"ArrowPoison","source":"wiki.gg","new":"Venom Arrow","old":"Venom Arrow","category":"Weapons \u0026 Tools","file":"Venom_Arrow.png"}
+{"id":"WarhammerPebblet","source":"wiki.gg","new":"Warhammerlet","old":"Warhammerlet","category":"Weapons \u0026 Tools","file":"Warhammerlet.png"}
+{"id":"DaggersWeaverFang","source":"wiki.gg","new":"Weaver Daggers","old":"Weaver Daggers","category":"Weapons \u0026 Tools","file":"Weaver_Daggers.png"}
+{"id":"ShieldWeevil","source":"wiki.gg","new":"Weevil Shield","old":"Weevil Shield","category":"Weapons \u0026 Tools","file":"Weevil_Shield.png"}
+{"id":"BowSpiderWolf","source":"wiki.gg","new":"Wolf Stringer","old":"Wolf Stringer","category":"Weapons \u0026 Tools","file":"Wolf_Stringer.png"}
+{"id":"DaggersWolfFang","source":"wiki.gg","new":"Wolfsbane Fangs","old":"Wolfsbane Fangs","category":"Weapons \u0026 Tools","file":"Wolfsbane_Fangs.png"}
+{"id":"LegsAcorn","source":"wiki.gg","new":"Acorn Greaves","old":"Acorn Greaves","category":"Armor","file":"Acorn_Greaves.png"}
+{"id":"ChestAcorn","source":"wiki.gg","new":"Acorn Plate","old":"Acorn Plate","category":"Armor","file":"Acorn_Plate.png"}
+{"id":"ChestBombardier","source":"wiki.gg","new":"Bombardier Mount","old":"Chest Bombardier","category":"Armor","file":"Bombardier_Mount.png"}
+{"id":"ChestButterflyBlue","source":"wiki.gg","new":"Storage Chest","old":"Chest Butterfly Blue","category":"Armor","file":"Storage_Chest.png"}
+{"id":"ChestCricket","source":"wiki.gg","new":"Cricket Shin Guards","old":"Chest Cricket","category":"Armor","file":"Cricket_Shin_Guards.png"}
+{"id":"ChestEarwig","source":"wiki.gg","new":"Earwig Greaves","old":"Chest Earwig","category":"Armor","file":"Earwig_Greaves.png"}
+{"id":"ChestFuzzyParka","source":"wiki.gg","new":"Armor","old":"Chest Fuzzy Parka","category":"Armor","file":"Armor.jpg"}
+{"id":"ChestPotatoBug","source":"wiki.gg","new":"Storage Chest","old":"Chest Potato Bug","category":"Armor","file":"Storage_Chest.png"}
+{"id":"ChestPrayingMantis","source":"wiki.gg","new":"Praying Mantis Greaves","old":"Chest Praying Mantis","category":"Armor","file":"Praying_Mantis_Greaves.png"}
+{"id":"ChestRustBeetle","source":"wiki.gg","new":"Stuffed Black Ox Beetle","old":"Chest Rust Beetle","category":"Armor","file":"Stuffed_Black_Ox_Beetle.png"}
+{"id":"ChestScorpionNorthern","source":"wiki.gg","new":"Armor","old":"Chest Scorpion Northern","category":"Armor","file":"Armor.jpg"}
+{"id":"ChestSpiderWolf","source":"wiki.gg","new":"Wolf Spider Mount","old":"Chest Spider Wolf","category":"Armor","file":"Wolf_Spider_Mount.png"}
+{"id":"ChestTarantula","source":"wiki.gg","new":"Tarantula Chest","old":"Chest Tarantula","category":"Armor","file":"Tarantula_Chest.png"}
+{"id":"ChestWasp","source":"wiki.gg","new":"Wasp Greaves","old":"Chest Wasp","category":"Armor","file":"Wasp_Greaves.png"}
+{"id":"HeadClover","source":"wiki.gg","new":"Clover Hood","old":"Clover Hood","category":"Armor","file":"Clover_Hood.png"}
+{"id":"ChestClover","source":"wiki.gg","new":"Clover Poncho","old":"Clover Poncho","category":"Armor","file":"Clover_Poncho.png"}
+{"id":"LegsClover","source":"wiki.gg","new":"Clover Shin Guards","old":"Clover Shin Guards","category":"Armor","file":"Clover_Shin_Guards.png"}
+{"id":"FoundersPack_Skin_Hunter_Body","source":"wiki.gg","new":"Armor","old":"Founders Pack Skin Hunter Body","category":"Armor","file":"Armor.jpg"}
+{"id":"FoundersPack_Skin_Mage_Body","source":"wiki.gg","new":"Yoked Girth Blister Pack","old":"Founders Pack Skin Mage Body","category":"Armor","file":"Yoked_Girth_Blister_Pack.png"}
+{"id":"HeadAntBlack","source":"wiki.gg","new":"Black Ant Head","old":"Head Ant Black","category":"Armor","file":"Black_Ant_Head.png"}
+{"id":"HeadBombardier","source":"wiki.gg","new":"Bombardier Part","old":"Head Bombardier","category":"Armor","file":"Bombardier_Part.png"}
+{"id":"HeadButterflyBlue","source":"wiki.gg","new":"Armor","old":"Head Butterfly Blue","category":"Armor","file":"Armor.jpg"}
+{"id":"HeadCockroach","source":"wiki.gg","new":"Armor","old":"Head Cockroach","category":"Armor","file":"Armor.jpg"}
+{"id":"HeadCricket","source":"wiki.gg","new":"Cricket Head","old":"Head Cricket","category":"Armor","file":"Cricket_Head.png"}
+{"id":"HeadCrowArcher","source":"wiki.gg","new":"Crow Feather Piece","old":"Head Crow Archer","category":"Armor","file":"Crow_Feather_Piece.png"}
+{"id":"HeadEarwig","source":"wiki.gg","new":"Earwig Head","old":"Head Earwig","category":"Armor","file":"Earwig_Head.png"}
+{"id":"HeadFirefly","source":"wiki.gg","new":"Firefly Head Lamp","old":"Head Firefly","category":"Armor","file":"Firefly_Head_Lamp.png"}
+{"id":"HeadFuzzy","source":"wiki.gg","new":"Armor","old":"Head Fuzzy","category":"Armor","file":"Armor.jpg"}
+{"id":"HeadLuckyHat","source":"wiki.gg","new":"Lucky Hat","old":"Head Lucky Hat","category":"Armor","file":"Lucky_Hat.png"}
+{"id":"HeadPotatoBug","source":"wiki.gg","new":"Ladybug Head","old":"Head Potato Bug","category":"Armor","file":"Ladybug_Head.png"}
+{"id":"HeadPrayingMantis","source":"wiki.gg","new":"Praying Mantis Head","old":"Head Praying Mantis","category":"Armor","file":"Praying_Mantis_Head.png"}
+{"id":"HeadRustBeetle","source":"wiki.gg","new":"Black Ox Beetle","old":"Head Rust Beetle","category":"Armor","file":"Black_Ox_Beetle.png"}
+{"id":"HeadScorpionNorthern","source":"wiki.gg","new":"Armor","old":"Head Scorpion Northern","category":"Armor","file":"Armor.jpg"}
+{"id":"HeadSnail","source":"wiki.gg","new":"Armor","old":"Head Snail","category":"Armor","file":"Armor.jpg"}
+{"id":"HeadSnake","source":"wiki.gg","new":"Armor","old":"Head Snake","category":"Armor","file":"Armor.jpg"}
+{"id":"HeadSpiderWolf","source":"wiki.gg","new":"Wolf Spider Mount","old":"Head Spider Wolf","category":"Armor","file":"Wolf_Spider_Mount.png"}
+{"id":"HeadTarantula","source":"wiki.gg","new":"Spider Chunk","old":"Head Tarantula","category":"Armor","file":"Spider_Chunk.png"}
+{"id":"HeadWasp","source":"wiki.gg","new":"Wasp Greaves","old":"Head Wasp","category":"Armor","file":"Wasp_Greaves.png"}
+{"id":"LegsAntBlack","source":"wiki.gg","new":"Black Worker Ant","old":"Legs Ant Black","category":"Armor","file":"Black_Worker_Ant.png"}
+{"id":"LegsBombardier","source":"wiki.gg","new":"Bombardier Part","old":"Legs Bombardier","category":"Armor","file":"Bombardier_Part.png"}
+{"id":"LegsButterflyBlue","source":"wiki.gg","new":"Wasp Leg","old":"Legs Butterfly Blue","category":"Armor","file":"Wasp_Leg.png"}
+{"id":"LegsCricket","source":"wiki.gg","new":"Cricket Shin Guards","old":"Legs Cricket","category":"Armor","file":"Cricket_Shin_Guards.png"}
+{"id":"LegsEarwig","source":"wiki.gg","new":"Earwig Greaves","old":"Legs Earwig","category":"Armor","file":"Earwig_Greaves.png"}
+{"id":"LegsFuzzyMukluks","source":"wiki.gg","new":"Armor","old":"Legs Fuzzy Mukluks","category":"Armor","file":"Armor.jpg"}
+{"id":"LegsPotatoBug","source":"wiki.gg","new":"Wasp Leg","old":"Legs Potato Bug","category":"Armor","file":"Wasp_Leg.png"}
+{"id":"LegsPrayingMantis","source":"wiki.gg","new":"Praying Mantis Greaves","old":"Legs Praying Mantis","category":"Armor","file":"Praying_Mantis_Greaves.png"}
+{"id":"LegsRustBeetle","source":"wiki.gg","new":"Black Ox Beetle","old":"Legs Rust Beetle","category":"Armor","file":"Black_Ox_Beetle.png"}
+{"id":"LegsScorpionNorthern","source":"wiki.gg","new":"Armor","old":"Legs Scorpion Northern","category":"Armor","file":"Armor.jpg"}
+{"id":"LegsSnail","source":"wiki.gg","new":"Armor","old":"Legs Snail","category":"Armor","file":"Armor.jpg"}
+{"id":"LegsSnake","source":"wiki.gg","new":"Sunken Bone","old":"Legs Snake","category":"Armor","file":"Sunken_Bone.png"}
+{"id":"LegsSpiderWolf","source":"wiki.gg","new":"Wolf Spider Mount","old":"Legs Spider Wolf","category":"Armor","file":"Wolf_Spider_Mount.png"}
+{"id":"LegsWasp","source":"wiki.gg","new":"Wasp Greaves","old":"Legs Wasp","category":"Armor","file":"Wasp_Greaves.png"}
+{"id":"HeadMite","source":"wiki.gg","new":"Mitey Muffs","old":"Mitey Muffs","category":"Armor","file":"Mitey_Muffs.png"}
+{"id":"HeadSpider","source":"wiki.gg","new":"Spider Hood","old":"Spider Hood","category":"Armor","file":"Spider_Hood.png"}
+{"id":"LegsSpider","source":"wiki.gg","new":"Spider Knee Pads","old":"Spider Knee Pads","category":"Armor","file":"Spider_Knee_Pads.png"}
+{"id":"ChestSpider","source":"wiki.gg","new":"Spider Shoulder Guard","old":"Spider Shoulder Guard","category":"Armor","file":"Spider_Shoulder_Guard.png"}
+{"id":"ArrowHealing","source":"wiki.gg","new":"Arrow","old":"Arrow Healing","category":"Healing","file":"Arrow.png"}
+{"id":"BandageBuggyTier1","source":"wiki.gg","new":"Fiber Bandage","old":"Bandage Buggy Tier 1","category":"Healing","file":"Fiber_Bandage.png"}
+{"id":"BandageTier3Tang","source":"wiki.gg","new":"Fiber Bandage","old":"Bandage Tier 3Tang","category":"Healing","file":"Fiber_Bandage.png"}
+{"id":"BandageTier2","source":"wiki.gg","new":"Blueberry Bandage","old":"Blueberry Bandage","category":"Healing","file":"Blueberry_Bandage.png"}
+{"id":"BandageTier3","source":"wiki.gg","new":"Lingonberry Bandage","old":"Lingonberry Bandage","category":"Healing","file":"Lingonberry_Bandage.png"}
+{"id":"FoodApple","source":"wiki.gg","new":"Fresh Apple Bits","old":"Apple Bits","category":"Food \u0026 Drink","file":"Fresh_Apple_Bits.png"}
+{"id":"DriedCaterpillarMeat","source":"wiki.gg","new":"Caterpillar Jerky","old":"Caterpillar Jerky","category":"Food \u0026 Drink","file":"Caterpillar_Jerky.png"}
+{"id":"CookedCaterpillarMeat","source":"wiki.gg","new":"Caterpillar Roast","old":"Caterpillar Roast","category":"Food \u0026 Drink","file":"Caterpillar_Roast.png"}
+{"id":"FoodChocolate","source":"wiki.gg","new":"Chocolate Chunk","old":"Chocolate Chunk","category":"Food \u0026 Drink","file":"Chocolate_Chunk.png"}
+{"id":"CookedWoollyAphidMeat","source":"wiki.gg","new":"Raw Aphid Meat","old":"Cooked Woolly Aphid Meat","category":"Food \u0026 Drink","file":"Raw_Aphid_Meat.png"}
+{"id":"FoodCookieSandwich","source":"wiki.gg","new":"Fresh Cookie Sandwich Bits","old":"Cookie Sandwich Bits","category":"Food \u0026 Drink","file":"Fresh_Cookie_Sandwich_Bits.png"}
+{"id":"DriedWoollyAphidMeat","source":"wiki.gg","new":"Raw Aphid Meat","old":"Dried Woolly Aphid Meat","category":"Food \u0026 Drink","file":"Raw_Aphid_Meat.png"}
+{"id":"FoodChocolateCoin","source":"wiki.gg","new":"Chocolate Leprechaun\u0027s Loot","old":"Food Chocolate Coin","category":"Food \u0026 Drink","file":"Chocolate_Leprechaun_s_Loot.png"}
+{"id":"FoodChocolateLips","source":"wiki.gg","new":"Chocolate Smoochies","old":"Food Chocolate Lips","category":"Food \u0026 Drink","file":"Chocolate_Smoochies.png"}
+{"id":"GranolaAcorn","source":"wiki.gg","new":"Acorn Granola","old":"Granola Acorn","category":"Food \u0026 Drink","file":"Acorn_Granola.png"}
+{"id":"MealTier1BoatmanSoap","source":"wiki.gg","new":"Boatman Fin Soup","old":"Meal Tier 1Boatman Soap","category":"Food \u0026 Drink","file":"Boatman_Fin_Soup.png"}
+{"id":"MealTier1Gnatchos","source":"wiki.gg","new":"Gnatchos","old":"Meal Tier 1Gnatchos","category":"Food \u0026 Drink","file":"Gnatchos.png"}
+{"id":"MealTier1Larvagna","source":"wiki.gg","new":"Larvagna","old":"Meal Tier 1Larvagna","category":"Food \u0026 Drink","file":"Larvagna.png"}
+{"id":"MealTier1Miteloaf","source":"wiki.gg","new":"Miteloaf","old":"Meal Tier 1Miteloaf","category":"Food \u0026 Drink","file":"Miteloaf.png"}
+{"id":"MealTier1Spaghetflea","source":"wiki.gg","new":"Spaghetflea","old":"Meal Tier 1Spaghetflea","category":"Food \u0026 Drink","file":"Spaghetflea.png"}
+{"id":"MealTier2BeetleBites","source":"wiki.gg","new":"Bombardier Beetle","old":"Meal Tier 2Beetle Bites","category":"Food \u0026 Drink","file":"Bombardier_Beetle.png"}
+{"id":"MealTier2MacNBees","source":"wiki.gg","new":"Mac N Bees","old":"Meal Tier 2Mac NBees","category":"Food \u0026 Drink","file":"Mac_N_Bees.png"}
+{"id":"MealTier2Mushcargot","source":"wiki.gg","new":"Consumables","old":"Meal Tier 2Mushcargot","category":"Food \u0026 Drink","file":"Consumables.png"}
+{"id":"MealTier2Omelant","source":"wiki.gg","new":"Consumables","old":"Meal Tier 2Omelant","category":"Food \u0026 Drink","file":"Consumables.png"}
+{"id":"MealTier2ScorpionSkewers","source":"wiki.gg","new":"Spider Slider","old":"Meal Tier 2Scorpion Skewers","category":"Food \u0026 Drink","file":"Spider_Slider.png"}
+{"id":"MealTier2SpiderSlider","source":"wiki.gg","new":"Spider Slider","old":"Meal Tier 2Spider Slider","category":"Food \u0026 Drink","file":"Spider_Slider.png"}
+{"id":"MealTier3BlackOxBurger","source":"wiki.gg","new":"Black Ox Burger","old":"Meal Tier 3Black Ox Burger","category":"Food \u0026 Drink","file":"Black_Ox_Burger.png"}
+{"id":"MealTier3CheesenFries","source":"wiki.gg","new":"Black Ox Burger","old":"Meal Tier 3Cheesen Fries","category":"Food \u0026 Drink","file":"Black_Ox_Burger.png"}
+{"id":"MealTier3Empanadust","source":"wiki.gg","new":"Empanadust","old":"Meal Tier 3Empanadust","category":"Food \u0026 Drink","file":"Empanadust.png"}
+{"id":"MealTier3FallFeast","source":"wiki.gg","new":"Consumables","old":"Meal Tier 3Fall Feast","category":"Food \u0026 Drink","file":"Consumables.png"}
+{"id":"MealTier3Omelant","source":"wiki.gg","new":"Consumables","old":"Meal Tier 3Omelant","category":"Food \u0026 Drink","file":"Consumables.png"}
+{"id":"MealTier3Quesadillantlion","source":"wiki.gg","new":"Quesadillantlion","old":"Meal Tier 3Quesadillantlion","category":"Food \u0026 Drink","file":"Quesadillantlion.png"}
+{"id":"MealTier3TadpolePudding","source":"wiki.gg","new":"Tadpoloca Pudding","old":"Meal Tier 3Tadpole Pudding","category":"Food \u0026 Drink","file":"Tadpoloca_Pudding.png"}
+{"id":"MealTier3TermiteDelight","source":"wiki.gg","new":"Termite Delight","old":"Meal Tier 3Termite Delight","category":"Food \u0026 Drink","file":"Termite_Delight.png"}
+{"id":"MealTier3Wasperole","source":"wiki.gg","new":"Wasperole","old":"Meal Tier 3Wasperole","category":"Food \u0026 Drink","file":"Wasperole.png"}
+{"id":"POIAugustaCandyLab","source":"wiki.gg","new":"Sandbox Lab Outpost","old":"POIAugusta Candy Lab","category":"Food \u0026 Drink","file":"Sandbox_Lab_Outpost.png"}
+{"id":"CaterpillarMeat","source":"wiki.gg","new":"Raw Caterpillar Meat","old":"Raw Caterpillar Meat","category":"Food \u0026 Drink","file":"Raw_Caterpillar_Meat.png"}
+{"id":"SnailMeat","source":"wiki.gg","new":"Raw Snail Meat","old":"Raw Snail Meat","category":"Food \u0026 Drink","file":"Raw_Snail_Meat.png"}
+{"id":"SmoothieAnt","source":"wiki.gg","new":"Worker\u0027s Comp","old":"Smoothie Ant","category":"Food \u0026 Drink","file":"Worker_s_Comp.png"}
+{"id":"SmoothieAntBeefy","source":"wiki.gg","new":"Smoothie Station","old":"Smoothie Ant Beefy","category":"Food \u0026 Drink","file":"Smoothie_Station.png"}
+{"id":"SmoothieAntSticky","source":"wiki.gg","new":"Soothing Syrup","old":"Smoothie Ant Sticky","category":"Food \u0026 Drink","file":"Soothing_Syrup.png"}
+{"id":"SmoothieAnt+","source":"wiki.gg","new":"Soothing Syrup","old":"Smoothie Ant+","category":"Food \u0026 Drink","file":"Soothing_Syrup.png"}
+{"id":"SmoothieAphid","source":"wiki.gg","new":"Aphid Honeydew","old":"Smoothie Aphid","category":"Food \u0026 Drink","file":"Aphid_Honeydew.png"}
+{"id":"SmoothieAphidBeefy","source":"wiki.gg","new":"Raw Aphid Meat","old":"Smoothie Aphid Beefy","category":"Food \u0026 Drink","file":"Raw_Aphid_Meat.png"}
+{"id":"SmoothieAphidSticky","source":"wiki.gg","new":"Soothing Syrup","old":"Smoothie Aphid Sticky","category":"Food \u0026 Drink","file":"Soothing_Syrup.png"}
+{"id":"SmoothieAphid+","source":"wiki.gg","new":"Aphid Honeydew","old":"Smoothie Aphid+","category":"Food \u0026 Drink","file":"Aphid_Honeydew.png"}
+{"id":"SmoothieAttack","source":"wiki.gg","new":"Liquid Rage","old":"Smoothie Attack","category":"Food \u0026 Drink","file":"Liquid_Rage.png"}
+{"id":"SmoothieAttackBeefy","source":"wiki.gg","new":"Smoothietype Beefy","old":"Smoothie Attack Beefy","category":"Food \u0026 Drink","file":"Smoothietype_Beefy.png"}
+{"id":"SmoothieAttackSticky","source":"wiki.gg","new":"Liquid Rage","old":"Smoothie Attack Sticky","category":"Food \u0026 Drink","file":"Liquid_Rage.png"}
+{"id":"SmoothieAttack+","source":"wiki.gg","new":"Liquid Rage","old":"Smoothie Attack+","category":"Food \u0026 Drink","file":"Liquid_Rage.png"}
+{"id":"SmoothieBerry","source":"wiki.gg","new":"Hedge Lord","old":"Smoothie Berry","category":"Food \u0026 Drink","file":"Hedge_Lord.png"}
+{"id":"SmoothieBerryBeefy","source":"wiki.gg","new":"Smoothietype Beefy","old":"Smoothie Berry Beefy","category":"Food \u0026 Drink","file":"Smoothietype_Beefy.png"}
+{"id":"SmoothieBerrySticky","source":"wiki.gg","new":"Smoothietype Sticky","old":"Smoothie Berry Sticky","category":"Food \u0026 Drink","file":"Smoothietype_Sticky.png"}
+{"id":"SmoothieBerry+","source":"wiki.gg","new":"Hedge Lord","old":"Smoothie Berry+","category":"Food \u0026 Drink","file":"Hedge_Lord.png"}
+{"id":"SmoothieChillResist","source":"wiki.gg","new":"Smoothie Station","old":"Smoothie Chill Resist","category":"Food \u0026 Drink","file":"Smoothie_Station.png"}
+{"id":"SmoothieChillResistBeefy","source":"wiki.gg","new":"Waspidote","old":"Smoothie Chill Resist Beefy","category":"Food \u0026 Drink","file":"Waspidote.png"}
+{"id":"SmoothieChillResistSticky","source":"wiki.gg","new":"Soothing Syrup","old":"Smoothie Chill Resist Sticky","category":"Food \u0026 Drink","file":"Soothing_Syrup.png"}
+{"id":"SmoothieChillResist+","source":"wiki.gg","new":"Smoothie Station","old":"Smoothie Chill Resist+","category":"Food \u0026 Drink","file":"Smoothie_Station.png"}
+{"id":"SmoothieCorrosionResist","source":"wiki.gg","new":"Soothing Syrup","old":"Smoothie Corrosion Resist","category":"Food \u0026 Drink","file":"Soothing_Syrup.png"}
+{"id":"SmoothieCorrosionResistBeefy","source":"wiki.gg","new":"Human Food","old":"Smoothie Corrosion Resist Beefy","category":"Food \u0026 Drink","file":"Human_Food.png"}
+{"id":"SmoothieCorrosionResistSticky","source":"wiki.gg","new":"Smoothietype Sticky","old":"Smoothie Corrosion Resist Sticky","category":"Food \u0026 Drink","file":"Smoothietype_Sticky.png"}
+{"id":"SmoothieCorrosionResist+","source":"wiki.gg","new":"Soothing Syrup","old":"Smoothie Corrosion Resist+","category":"Food \u0026 Drink","file":"Soothing_Syrup.png"}
+{"id":"SmoothieFiber","source":"wiki.gg","new":"Green Machine","old":"Smoothie Fiber","category":"Food \u0026 Drink","file":"Green_Machine.png"}
+{"id":"SmoothieFiberBeefy","source":"wiki.gg","new":"Smoothietype Beefy","old":"Smoothie Fiber Beefy","category":"Food \u0026 Drink","file":"Smoothietype_Beefy.png"}
+{"id":"SmoothieFiberSticky","source":"wiki.gg","new":"Smoothietype Sticky","old":"Smoothie Fiber Sticky","category":"Food \u0026 Drink","file":"Smoothietype_Sticky.png"}
+{"id":"SmoothieFiber+","source":"wiki.gg","new":"Soothing Syrup","old":"Smoothie Fiber+","category":"Food \u0026 Drink","file":"Soothing_Syrup.png"}
+{"id":"SmoothieGastroGoo","source":"wiki.gg","new":"Beefy Gastro Goo","old":"Smoothie Gastro Goo","category":"Food \u0026 Drink","file":"Beefy_Gastro_Goo.png"}
+{"id":"SmoothieGastroGooBeefy","source":"wiki.gg","new":"Beefy Gastro Goo","old":"Smoothie Gastro Goo Beefy","category":"Food \u0026 Drink","file":"Beefy_Gastro_Goo.png"}
+{"id":"SmoothieGastroGooSticky","source":"wiki.gg","new":"Sticky Gastro Goo","old":"Smoothie Gastro Goo Sticky","category":"Food \u0026 Drink","file":"Sticky_Gastro_Goo.png"}
+{"id":"SmoothieGastroGoo+","source":"wiki.gg","new":"Gastro Goo","old":"Smoothie Gastro Goo+","category":"Food \u0026 Drink","file":"Gastro_Goo.png"}
+{"id":"SmoothieHealingReceived","source":"wiki.gg","new":"Soothing Syrup","old":"Smoothie Healing Received","category":"Food \u0026 Drink","file":"Soothing_Syrup.png"}
+{"id":"SmoothieHealingReceivedBeefy","source":"wiki.gg","new":"Soothing Syrup","old":"Smoothie Healing Received Beefy","category":"Food \u0026 Drink","file":"Soothing_Syrup.png"}
+{"id":"SmoothieHealingReceivedSticky","source":"wiki.gg","new":"Soothing Syrup","old":"Smoothie Healing Received Sticky","category":"Food \u0026 Drink","file":"Soothing_Syrup.png"}
+{"id":"SmoothieHealingReceived+","source":"wiki.gg","new":"Soothing Syrup","old":"Smoothie Healing Received+","category":"Food \u0026 Drink","file":"Soothing_Syrup.png"}
+{"id":"SmoothieHumanFood","source":"wiki.gg","new":"Human Food","old":"Smoothie Human Food","category":"Food \u0026 Drink","file":"Human_Food.png"}
+{"id":"SmoothieHumanFoodBeefy","source":"wiki.gg","new":"Beefy Human Food","old":"Smoothie Human Food Beefy","category":"Food \u0026 Drink","file":"Beefy_Human_Food.png"}
+{"id":"SmoothieHumanFoodSticky","source":"wiki.gg","new":"Sticky Human Food","old":"Smoothie Human Food Sticky","category":"Food \u0026 Drink","file":"Sticky_Human_Food.png"}
+{"id":"SmoothieHumanFood+","source":"wiki.gg","new":"Human Food","old":"Smoothie Human Food+","category":"Food \u0026 Drink","file":"Human_Food.png"}
+{"id":"SmoothieLadyInRed","source":"wiki.gg","new":"Smoothie Station","old":"Smoothie Lady In Red","category":"Food \u0026 Drink","file":"Smoothie_Station.png"}
+{"id":"SmoothieLadyInRedBeefy","source":"wiki.gg","new":"Soothing Syrup","old":"Smoothie Lady In Red Beefy","category":"Food \u0026 Drink","file":"Soothing_Syrup.png"}
+{"id":"SmoothieLadyInRedSticky","source":"wiki.gg","new":"Soothing Syrup","old":"Smoothie Lady In Red Sticky","category":"Food \u0026 Drink","file":"Soothing_Syrup.png"}
+{"id":"SmoothieLadyInRed+","source":"wiki.gg","new":"Smoothie Station","old":"Smoothie Lady In Red+","category":"Food \u0026 Drink","file":"Smoothie_Station.png"}
+{"id":"SmoothieScorpidote","source":"wiki.gg","new":"Smoothie Station","old":"Smoothie Scorpidote","category":"Food \u0026 Drink","file":"Smoothie_Station.png"}
+{"id":"SmoothieScorpidoteBeefy","source":"wiki.gg","new":"Smoothie Station","old":"Smoothie Scorpidote Beefy","category":"Food \u0026 Drink","file":"Smoothie_Station.png"}
+{"id":"SmoothieScorpidoteSticky","source":"wiki.gg","new":"Soothing Syrup","old":"Smoothie Scorpidote Sticky","category":"Food \u0026 Drink","file":"Soothing_Syrup.png"}
+{"id":"SmoothieSizzleResist","source":"wiki.gg","new":"Waspidote","old":"Smoothie Sizzle Resist","category":"Food \u0026 Drink","file":"Waspidote.png"}
+{"id":"SmoothieSizzleResistBeefy","source":"wiki.gg","new":"Human Food","old":"Smoothie Sizzle Resist Beefy","category":"Food \u0026 Drink","file":"Human_Food.png"}
+{"id":"SmoothieSizzleResistSticky","source":"wiki.gg","new":"Soothing Syrup","old":"Smoothie Sizzle Resist Sticky","category":"Food \u0026 Drink","file":"Soothing_Syrup.png"}
+{"id":"SmoothieSizzleResist+","source":"wiki.gg","new":"Soothing Syrup","old":"Smoothie Sizzle Resist+","category":"Food \u0026 Drink","file":"Soothing_Syrup.png"}
+{"id":"DriedSnailMeat","source":"wiki.gg","new":"Snail Jerky","old":"Snail Jerky","category":"Food \u0026 Drink","file":"Snail_Jerky.png"}
+{"id":"CookedSnailMeat","source":"wiki.gg","new":"Snail Roast","old":"Snail Roast","category":"Food \u0026 Drink","file":"Snail_Roast.png"}
+{"id":"CookedTadpoleMeat","source":"wiki.gg","new":"Cooked Tadpole Meat","old":"Tadpole Roast","category":"Food \u0026 Drink","file":"Cooked_Tadpole_Meat.png"}
+{"id":"WoollyAphidMeat","source":"wiki.gg","new":"Raw Aphid Meat","old":"Woolly Aphid Meat","category":"Food \u0026 Drink","file":"Raw_Aphid_Meat.png"}
+{"id":"AccessoryAttackDownORC","source":"wiki.gg","new":"O.R.C. Disruption Bomb","old":"Accessory Attack Down ORC","category":"Trinkets","file":"O.R.C._Disruption_Bomb.png"}
+{"id":"AccessoryCricket","source":"wiki.gg","new":"Cricket","old":"Accessory Cricket","category":"Trinkets","file":"Cricket.png"}
+{"id":"AccessoryFresh","source":"wiki.gg","new":"Fluffy Dandelion Tuft","old":"Accessory Fresh","category":"Trinkets","file":"Fluffy_Dandelion_Tuft.png"}
+{"id":"AccessoryHedgeWeb","source":"wiki.gg","new":"Hedge","old":"Accessory Hedge Web","category":"Trinkets","file":"Hedge.png"}
+{"id":"AccessoryLips","source":"wiki.gg","new":"Power Droplet","old":"Accessory Lips","category":"Trinkets","file":"Power_Droplet.png"}
+{"id":"AccessoryRoachHead","source":"wiki.gg","new":"Roach Head","old":"Accessory Roach Head","category":"Trinkets","file":"Roach_Head.png"}
+{"id":"AccessorySalty","source":"wiki.gg","new":"Salty Jewel","old":"Accessory Salty","category":"Trinkets","file":"Salty_Jewel.png"}
+{"id":"AccessoryScorpionFinaleVenom","source":"wiki.gg","new":"Super Venom Arrow","old":"Accessory Scorpion Finale Venom","category":"Trinkets","file":"Super_Venom_Arrow.png"}
+{"id":"AccessoryShockAoeORC","source":"wiki.gg","new":"O.R.C. Disruption Bomb","old":"Accessory Shock Aoe ORC","category":"Trinkets","file":"O.R.C._Disruption_Bomb.png"}
+{"id":"AccessorySnake","source":"wiki.gg","new":"Koi Fish Scale","old":"Accessory Snake","category":"Trinkets","file":"Koi_Fish_Scale.png"}
+{"id":"AccessorySour","source":"wiki.gg","new":"Sour Lump","old":"Accessory Sour","category":"Trinkets","file":"Sour_Lump.png"}
+{"id":"AccessorySpeed","source":"wiki.gg","new":"Giddy Goop","old":"Accessory Speed","category":"Trinkets","file":"Giddy_Goop.png"}
+{"id":"AccessorySpicy","source":"wiki.gg","new":"Fluffy Dandelion Tuft","old":"Accessory Spicy","category":"Trinkets","file":"Fluffy_Dandelion_Tuft.png"}
+{"id":"AccessorySpicyAftershock","source":"wiki.gg","new":"Sizzle Striker","old":"Accessory Spicy Aftershock","category":"Trinkets","file":"Sizzle_Striker.png"}
+{"id":"AccessoryTarantulaVenom","source":"wiki.gg","new":"Tarantula Venom","old":"Accessory Tarantula Venom","category":"Trinkets","file":"Tarantula_Venom.png"}
+{"id":"AccessoryTazT","source":"wiki.gg","new":"TAYZ.T","old":"Accessory Taz T","category":"Trinkets","file":"TAYZ.T.png"}
+{"id":"AccessoryWidowling","source":"wiki.gg","new":"Wittle Widowling","old":"Accessory Widowling","category":"Trinkets","file":"Wittle_Widowling.png"}
+{"id":"BP_BlueButterfly_C","source":"wiki.gg","new":"Blue Butterfly","old":"Blue Butterfly","category":"Creatures","file":"Blue_Butterfly.png"}
+{"id":"BP_Caterpillar_C","source":"wiki.gg","new":"Caterpillar","old":"Caterpillar","category":"Creatures","file":"Caterpillar.png"}
+{"id":"BP_Snail_Base_C","source":"wiki.gg","new":"Snail","old":"Snail","category":"Creatures","file":"Snail.png"}
+{"id":"BP_WoolyAphid_Augusta_C","source":"wiki.gg","new":"Aphid Slippers","old":"Wooly Aphid","category":"Creatures","file":"Aphid_Slippers.png"}
+{"id":"BP_Juicebox_ArmedRaspberry_C","source":"wiki.gg","new":"Armed Raspberry Punch-O","old":"Juicebox: Armed Raspberry","category":"Fun","file":"Armed_Raspberry_Punch-O.png"}
+{"id":"BP_Juicebox_LemonCrime_C","source":"wiki.gg","new":"Lemon Crime Punch-O","old":"Juicebox: Lemon Crime","category":"Fun","file":"Lemon_Crime_Punch-O.png"}
+{"id":"BP_Juicebox_PeachFuzz_C","source":"wiki.gg","new":"Peach Fuzz Punch-O","old":"Juicebox: Peach Fuzz","category":"Fun","file":"Peach_Fuzz_Punch-O.png"}
+{"id":"BP_Juicebox_Tropicop_C","source":"wiki.gg","new":"Tropicop Punch-O","old":"Juicebox: Tropicop","category":"Fun","file":"Tropicop_Punch-O.png"}
+{"id":"AntHatch","source":"wiki.gg","new":"Red Ant Egg","old":"Ant Hatch","category":"Resources","file":"Red_Ant_Egg.png"}
+{"id":"AntSaddle","source":"wiki.gg","new":"Black Ant Part","old":"Ant Saddle","category":"Resources","file":"Black_Ant_Part.png"}
+{"id":"AphidLive","source":"wiki.gg","new":"Speed Droplet","old":"Aphid Live","category":"Resources","file":"Speed_Droplet.png"}
+{"id":"AudioLogAnthill_Hatchery","source":"wiki.gg","new":"Anthills","old":"Audio Log Anthill Hatchery","category":"Resources","file":"Anthills.png"}
+{"id":"AudioLogFTUE_DeadScientistAntEggs","source":"wiki.gg","new":"Red Ant Egg","old":"Audio Log FTUE Dead Scientist Ant Eggs","category":"Resources","file":"Red_Ant_Egg.png"}
+{"id":"AudioLogFTUE_Explosion","source":"wiki.gg","new":"Explosive Bur Trap","old":"Audio Log FTUE Explosion","category":"Resources","file":"Explosive_Bur_Trap.png"}
+{"id":"AudioLogStatue_Away","source":"wiki.gg","new":"Audio Log Undershed","old":"Audio Log Statue Away","category":"Resources","file":"Audio_Log_Undershed.png"}
+{"id":"AudioLogStatue_Exhibit_Hoops","source":"wiki.gg","new":"Wall-mounted Basketball Hoop","old":"Audio Log Statue Exhibit Hoops","category":"Resources","file":"Wall-mounted_Basketball_Hoop.png"}
+{"id":"AudioLogStatue_Exhibit_Max","source":"wiki.gg","new":"Mant Statue","old":"Audio Log Statue Exhibit Max","category":"Resources","file":"Mant_Statue.png"}
+{"id":"AudioLogStatue_Relay_Garden","source":"wiki.gg","new":"Garden Patch","old":"Audio Log Statue Relay Garden","category":"Resources","file":"Garden_Patch.png"}
+{"id":"BaitAnts","source":"wiki.gg","new":"Decoy Bait","old":"Bait Ants","category":"Resources","file":"Decoy_Bait.png"}
+{"id":"BaitLadybugs","source":"wiki.gg","new":"Ladybug","old":"Bait Ladybugs","category":"Resources","file":"Ladybug.png"}
+{"id":"BaitScorpions","source":"wiki.gg","new":"Spider Fang Dagger","old":"Bait Scorpions","category":"Resources","file":"Spider_Fang_Dagger.png"}
+{"id":"ButterflyBlueChunk","source":"wiki.gg","new":"Blue Butterfly Chunk","old":"Blue Butterfly Chunk","category":"Resources","file":"Blue_Butterfly_Chunk.png"}
+{"id":"ButterflyBlueScale","source":"wiki.gg","new":"Blue Butterfly Scales","old":"Blue Butterfly Scales","category":"Resources","file":"Blue_Butterfly_Scales.png"}
+{"id":"ButterflyBlueWing","source":"wiki.gg","new":"Blue Butterfly Wing","old":"Blue Butterfly Wing","category":"Resources","file":"Blue_Butterfly_Wing.png"}
+{"id":"Fabric","source":"wiki.gg","new":"Blueberry Leather","old":"Blueberry Leather","category":"Resources","file":"Blueberry_Leather.png"}
+{"id":"BroodmotherSaddle","source":"wiki.gg","new":"Ladybug Mount","old":"Broodmother Saddle","category":"Resources","file":"Ladybug_Mount.png"}
+{"id":"BurglOS","source":"wiki.gg","new":"BURG.L","old":"Burgl OS","category":"Resources","file":"BURG.L.png"}
+{"id":"CactusPetal","source":"wiki.gg","new":"Cactus Petal","old":"Cactus Petal","category":"Resources","file":"Cactus_Petal.png"}
+{"id":"CarrotBits","source":"wiki.gg","new":"Carrot Bits","old":"Carrot Bits","category":"Resources","file":"Carrot_Bits.png"}
+{"id":"CaterpillarGoop","source":"wiki.gg","new":"Caterpillar Goop","old":"Caterpillar Goop","category":"Resources","file":"Caterpillar_Goop.png"}
+{"id":"CornHogChunks","source":"wiki.gg","new":"Corn Hog Chunk","old":"Corn Hog Chunk","category":"Resources","file":"Corn_Hog_Chunk.png"}
+{"id":"CricketDrumstick","source":"wiki.gg","new":"Cricket Drumstick","old":"Cricket Drumstick","category":"Resources","file":"Cricket_Drumstick.png"}
+{"id":"CricketHead","source":"wiki.gg","new":"Cricket Head","old":"Cricket Head","category":"Resources","file":"Cricket_Head.png"}
+{"id":"CricketPart","source":"wiki.gg","new":"Cricket Part","old":"Cricket Part","category":"Resources","file":"Cricket_Part.png"}
+{"id":"EarwigSicklesUnique","source":"wiki.gg","new":"Crimson Reapers","old":"Crimson Reapers","category":"Resources","file":"Crimson_Reapers.png"}
+{"id":"DandelionPuffPristine","source":"wiki.gg","new":"Fluffy Dandelion Tuft","old":"Dandelion Puff Pristine","category":"Resources","file":"Fluffy_Dandelion_Tuft.png"}
+{"id":"DirtyDrop","source":"wiki.gg","new":"Nasty Water","old":"Dirty Drop","category":"Resources","file":"Nasty_Water.png"}
+{"id":"DummyResource","source":"wiki.gg","new":"Resource Analyzer","old":"Dummy Resource","category":"Resources","file":"Resource_Analyzer.png"}
+{"id":"EarwigSickles","source":"wiki.gg","new":"Dusk Blades","old":"Dusk Blades","category":"Resources","file":"Dusk_Blades.png"}
+{"id":"EarwigHead","source":"wiki.gg","new":"Earwig Head","old":"Earwig Head","category":"Resources","file":"Earwig_Head.png"}
+{"id":"EarwigPart","source":"wiki.gg","new":"Earwig Part","old":"Earwig Part","category":"Resources","file":"Earwig_Part.png"}
+{"id":"EelgrassStrand","source":"wiki.gg","new":"Eelgrass Strand","old":"EelgrassStrand","category":"Resources","file":"Eelgrass_Strand.png"}
+{"id":"Egg_Rotten_Generic","source":"wiki.gg","new":"Rotten Food","old":"Egg Rotten Generic","category":"Resources","file":"Rotten_Food.png"}
+{"id":"Egg_Rotten_Hatchable_Ant","source":"wiki.gg","new":"Red Ant Egg","old":"Egg Rotten Hatchable Ant","category":"Resources","file":"Red_Ant_Egg.png"}
+{"id":"CharcoalChunk","source":"wiki.gg","new":"EverChar Coal Chunk","old":"EverCahr Coal Chunk","category":"Resources","file":"EverChar_Coal_Chunk.png"}
+{"id":"FertilizerPebble","source":"wiki.gg","new":"Rotten Food","old":"Fertilizer Pebble","category":"Resources","file":"Rotten_Food.png"}
+{"id":"FissureReportNote","source":"wiki.gg","new":"Game Report Card","old":"Fissure Report Note","category":"Resources","file":"Game_Report_Card.png"}
+{"id":"FuzzAphidWoolly","source":"wiki.gg","new":"Aphid","old":"Fuzz Aphid Woolly","category":"Resources","file":"Aphid.png"}
+{"id":"SnailEyeStalk","source":"wiki.gg","new":"Garden Snail Eyestalk","old":"Garden Snail Eyestalk","category":"Resources","file":"Garden_Snail_Eyestalk.png"}
+{"id":"SnailShell","source":"wiki.gg","new":"Garden Snail Fragment","old":"Garden Snail Fragment","category":"Resources","file":"Garden_Snail_Fragment.png"}
+{"id":"SnailSlime","source":"wiki.gg","new":"Garden Snail Slime","old":"Garden Snail Slime","category":"Resources","file":"Garden_Snail_Slime.png"}
+{"id":"GloomChunk","source":"wiki.gg","new":"Gloom Chunk","old":"Gloom Chunk","category":"Resources","file":"Gloom_Chunk.png"}
+{"id":"GloomSap","source":"wiki.gg","new":"Gloom Sap","old":"Gloom Sap","category":"Resources","file":"Gloom_Sap.png"}
+{"id":"GreatArrowCrow","source":"wiki.gg","new":"Crow Crossbow","old":"Great Arrow Crow","category":"Resources","file":"Crow_Crossbow.png"}
+{"id":"GreatArrowLips","source":"wiki.gg","new":"Cupid\u0027s Arrow","old":"Great Arrow Lips","category":"Resources","file":"Cupid_s_Arrow.png"}
+{"id":"GreatArrowMint","source":"wiki.gg","new":"Mint Arrow","old":"Great Arrow Mint","category":"Resources","file":"Mint_Arrow.png"}
+{"id":"GreatArrowSour","source":"wiki.gg","new":"Sour Arrow","old":"Great Arrow Sour","category":"Resources","file":"Sour_Arrow.png"}
+{"id":"GreatArrowSpicy","source":"wiki.gg","new":"Spicy Arrow","old":"Great Arrow Spicy","category":"Resources","file":"Spicy_Arrow.png"}
+{"id":"GreatArrowVenom","source":"wiki.gg","new":"Super Venom Arrow","old":"Great Arrow Venom","category":"Resources","file":"Super_Venom_Arrow.png"}
+{"id":"HatcheryAnthillNote01","source":"wiki.gg","new":"Anthills","old":"Hatchery Anthill Note 01","category":"Resources","file":"Anthills.png"}
+{"id":"HideChrysalis","source":"wiki.gg","new":"Pupa","old":"Hide Chrysalis","category":"Resources","file":"Pupa.png"}
+{"id":"LaserBeam","source":"wiki.gg","new":"Hyper Beam","old":"Hyper Beam","category":"Resources","file":"Hyper_Beam.png"}
+{"id":"IceShard","source":"wiki.gg","new":"Ice Splinter","old":"Ice Splinter","category":"Resources","file":"Ice_Splinter.png"}
+{"id":"KatangaSour","source":"wiki.gg","new":"Sour Katanga","old":"Katanga Sour","category":"Resources","file":"Sour_Katanga.png"}
+{"id":"KeyCoaltanaMats","source":"wiki.gg","new":"Spicy Coaltana","old":"Key Coaltana Mats","category":"Resources","file":"Spicy_Coaltana.png"}
+{"id":"KeyLimeChunk","source":"wiki.gg","new":"Key Lime Chunk","old":"Key Lime Chunk","category":"Resources","file":"Key_Lime_Chunk.png"}
+{"id":"KeyLimeSeed","source":"wiki.gg","new":"Grass Seeds","old":"Key Lime Seed","category":"Resources","file":"Grass_Seeds.png"}
+{"id":"Key_StatueLab","source":"wiki.gg","new":"Koi Statue","old":"Key Statue Lab","category":"Resources","file":"Koi_Statue.png"}
+{"id":"LadybugHatch","source":"wiki.gg","new":"Haze Lab","old":"Ladybug Hatch","category":"Resources","file":"Haze_Lab.png"}
+{"id":"LadybugLoreNote","source":"wiki.gg","new":"Ladybug","old":"Ladybug Lore Note","category":"Resources","file":"Ladybug.png"}
+{"id":"LadybugSaddle","source":"wiki.gg","new":"Ladybug Mount","old":"Ladybug Saddle","category":"Resources","file":"Ladybug_Mount.png"}
+{"id":"LeatherChrysalis","source":"wiki.gg","new":"Pupa Leather","old":"Leather Chrysalis","category":"Resources","file":"Pupa_Leather.png"}
+{"id":"LeatherBerryRed","source":"wiki.gg","new":"Lingonberry Leather","old":"Lingonberry Leather","category":"Resources","file":"Lingonberry_Leather.png"}
+{"id":"MilkweedFiber","source":"wiki.gg","new":"Milkweed Chunk","old":"Milkweed Chunk","category":"Resources","file":"Milkweed_Chunk.png"}
+{"id":"MilkweedTuft","source":"wiki.gg","new":"Milkweed Tuft","old":"Milkweed Tuft","category":"Resources","file":"Milkweed_Tuft.png"}
+{"id":"MistingHead","source":"wiki.gg","new":"Misting Head","old":"Misting Head","category":"Resources","file":"Misting_Head.png"}
+{"id":"MiteLawnFang","source":"wiki.gg","new":"Mite Fang","old":"Mite Fang","category":"Resources","file":"Mite_Fang.png"}
+{"id":"MIXR_Disk01","source":"wiki.gg","new":"MIX.R","old":"MIXR Disk 01","category":"Resources","file":"MIX.R.png"}
+{"id":"MosquitoSaddle","source":"wiki.gg","new":"Ladybug Mount","old":"Mosquito Saddle","category":"Resources","file":"Ladybug_Mount.png"}
+{"id":"MysteryIngredient1","source":"wiki.gg","new":"Cookery","old":"Mystery Ingredient 1","category":"Resources","file":"Cookery.png"}
+{"id":"MysteryIngredient3","source":"wiki.gg","new":"Termite Delight","old":"Mystery Ingredient 3","category":"Resources","file":"Termite_Delight.png"}
+{"id":"ScorpionNorthernChunk","source":"wiki.gg","new":"Northern Scorpion Chunk","old":"Northern Scorpion Chunk","category":"Resources","file":"Northern_Scorpion_Chunk.png"}
+{"id":"ScorpionNorthernClaw","source":"wiki.gg","new":"Northern Scorpion Pincer","old":"Northern Scorpion Pincer","category":"Resources","file":"Northern_Scorpion_Pincer.png"}
+{"id":"ScorpionNorthernStinger","source":"wiki.gg","new":"Northern Scorpion Stinger","old":"Northern Scorpion Stinger","category":"Resources","file":"Northern_Scorpion_Stinger.png"}
+{"id":"OminentBadgeCustomerSatisfaction","source":"wiki.gg","new":"Ominent Badge","old":"Ominent Badge Customer Satisfaction","category":"Resources","file":"Ominent_Badge.png"}
+{"id":"OminentBadgeHouseholdCleaning","source":"wiki.gg","new":"Ominent Badge","old":"Ominent Badge Household Cleaning","category":"Resources","file":"Ominent_Badge.png"}
+{"id":"OminentBadgeLegal","source":"wiki.gg","new":"Ominent Badge","old":"Ominent Badge Legal","category":"Resources","file":"Ominent_Badge.png"}
+{"id":"OminentBadgeLuggage","source":"wiki.gg","new":"Ominent Badge","old":"Ominent Badge Luggage","category":"Resources","file":"Ominent_Badge.png"}
+{"id":"OminentBadgeOfficeSupplies","source":"wiki.gg","new":"Ominent Badge","old":"Ominent Badge Office Supplies","category":"Resources","file":"Ominent_Badge.png"}
+{"id":"OminentBadgeWaspDen","source":"wiki.gg","new":"Health And Safety Badge","old":"Ominent Badge Wasp Den","category":"Resources","file":"Health_And_Safety_Badge.png"}
+{"id":"OminentMyrmecologist","source":"wiki.gg","new":"Entomologist Badge","old":"Ominent Myrmecologist","category":"Resources","file":"Entomologist_Badge.png"}
+{"id":"OmniToolChopping_Tier0","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Chopping Tier 0","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolChopping_Tier1","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Chopping Tier 1","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolChopping_Tier2","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Chopping Tier 2","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolChopping_Tier3","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Chopping Tier 3","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolChopping_Tier4","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Chopping Tier 4","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolChopping_Tier5","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Chopping Tier 5","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolDigging_Tier0","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Digging Tier 0","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolDigging_Tier1","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Digging Tier 1","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolDigging_Tier2","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Digging Tier 2","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolDigging_Tier3","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Digging Tier 3","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolMining_Tier0","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Mining Tier 0","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolMining_Tier1","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Mining Tier 1","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolMining_Tier2","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Mining Tier 2","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolMining_Tier3","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Mining Tier 3","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolMining_Tier4","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Mining Tier 4","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolMining_Tier5","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Mining Tier 5","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolRepairing_Tier0","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Repairing Tier 0","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolRepairing_Tier1","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Repairing Tier 1","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolRepairing_Tier2","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Repairing Tier 2","category":"Resources","file":"Omni-Tool.png"}
+{"id":"OmniToolRepairing_Tier3","source":"wiki.gg","new":"Omni-Tool","old":"Omni Tool Repairing Tier 3","category":"Resources","file":"Omni-Tool.png"}
+{"id":"Omnitool","source":"wiki.gg","new":"Omni-Tool","old":"Omnitool","category":"Resources","file":"Omni-Tool.png"}
+{"id":"Omnitool_Max","source":"wiki.gg","new":"Omni-Tool","old":"Omnitool Max","category":"Resources","file":"Omni-Tool.png"}
+{"id":"Omnitool_Pete","source":"wiki.gg","new":"Omni-Tool","old":"Omnitool Pete","category":"Resources","file":"Omni-Tool.png"}
+{"id":"Omnitool_Willow","source":"wiki.gg","new":"Omni-Tool","old":"Omnitool Willow","category":"Resources","file":"Omni-Tool.png"}
+{"id":"SpiderChunk","source":"wiki.gg","new":"Orb Weaver Chunk","old":"Orb Weaver Chunk","category":"Resources","file":"Orb_Weaver_Chunk.png"}
+{"id":"SpiderFang","source":"wiki.gg","new":"Orb Weaver Fang","old":"Orb Weaver Fang","category":"Resources","file":"Orb_Weaver_Fang.png"}
+{"id":"ORC_Receiver","source":"wiki.gg","new":"O.R.C. Receiver","old":"ORC Receiver","category":"Resources","file":"O.R.C._Receiver.png"}
+{"id":"BossMantisChunk","source":"wiki.gg","new":"Orchid Mantis Chunk","old":"Orchid Mantis Chunk","category":"Resources","file":"Orchid_Mantis_Chunk.png"}
+{"id":"BossMantisClaw","source":"wiki.gg","new":"Orchid Mantis Claw","old":"Orchid Mantis Claw","category":"Resources","file":"Orchid_Mantis_Claw.png"}
+{"id":"BossMantisHead","source":"wiki.gg","new":"Orchid Mantis Head","old":"Orchid Mantis Head","category":"Resources","file":"Orchid_Mantis_Head.png"}
+{"id":"PetHatAntHelmet","source":"wiki.gg","new":"Lil Black Helm","old":"Pet Hat Ant Helmet","category":"Resources","file":"Lil_Black_Helm.png"}
+{"id":"PetHatAntHelmet_Black","source":"wiki.gg","new":"Lil Black Helm","old":"Pet Hat Ant Helmet Black","category":"Resources","file":"Lil_Black_Helm.png"}
+{"id":"PetHatAntHelmet_Fire","source":"wiki.gg","new":"Lil Fire Helm","old":"Pet Hat Ant Helmet Fire","category":"Resources","file":"Lil_Fire_Helm.png"}
+{"id":"PetHatGrubGoggles","source":"wiki.gg","new":"Grub Goggles","old":"Pet Hat Grub Goggles","category":"Resources","file":"Grub_Goggles.png"}
+{"id":"PetTombstoneAphid","source":"wiki.gg","new":"Pet Memorial Aphid","old":"Pet Tombstone Aphid","category":"Resources","file":"Pet_Memorial_Aphid.png"}
+{"id":"PetTombstoneGnat","source":"wiki.gg","new":"Pet Memorial Gnat","old":"Pet Tombstone Gnat","category":"Resources","file":"Pet_Memorial_Gnat.png"}
+{"id":"PetTombstoneWeevil","source":"wiki.gg","new":"Pet Memorial Weevil","old":"Pet Tombstone Weevil","category":"Resources","file":"Pet_Memorial_Weevil.png"}
+{"id":"PlanterMemoNote","source":"wiki.gg","new":"Large Plank Pallet","old":"Planter Memo Note","category":"Resources","file":"Large_Plank_Pallet.png"}
+{"id":"POIAugustaAntCave","source":"wiki.gg","new":"Anthills","old":"POIAugusta Ant Cave","category":"Resources","file":"Anthills.png"}
+{"id":"POIAugustaBusterCapGun","source":"wiki.gg","new":"Buster Cap Gun","old":"POIAugusta Buster Cap Gun","category":"Resources","file":"Buster_Cap_Gun.png"}
+{"id":"POIAugustaCassetteTape","source":"wiki.gg","new":"Mosquito","old":"POIAugusta Cassette Tape","category":"Resources","file":"Mosquito.png"}
+{"id":"POIAugusta_CorrodedWateringCan","source":"wiki.gg","new":"Calvo Can","old":"POIAugusta Corroded Watering Can","category":"Resources","file":"Calvo_Can.png"}
+{"id":"POIAugustaHatcheryAnthill_South","source":"wiki.gg","new":"Anthills","old":"POIAugusta Hatchery Anthill South","category":"Resources","file":"Anthills.png"}
+{"id":"POIAugustaMinotaurMyrmidonBook","source":"wiki.gg","new":"Minotaur Maze\u0027s End","old":"POIAugusta Minotaur Myrmidon Book","category":"Resources","file":"Minotaur_Maze_s_End.png"}
+{"id":"POIAugustaMIXR_Greenhouse","source":"wiki.gg","new":"MIX.R","old":"POIAugusta MIXR Greenhouse","category":"Resources","file":"MIX.R.png"}
+{"id":"POIAugusta_OGRE_Labs","source":"wiki.gg","new":"Mysterious Lab","old":"POIAugusta OGRE Labs","category":"Resources","file":"Mysterious_Lab.png"}
+{"id":"POIAugustaOutpost_Greenhouse","source":"wiki.gg","new":"Apricop Punch-O","old":"POIAugusta Outpost Greenhouse","category":"Resources","file":"Apricop_Punch-O.png"}
+{"id":"POIAugustaOutpost_IceCart","source":"wiki.gg","new":"Cooler Box","old":"POIAugusta Outpost Ice Cart","category":"Resources","file":"Cooler_Box.png"}
+{"id":"POIAugustaOutpost_ParkBench","source":"wiki.gg","new":"Apricop Punch-O","old":"POIAugusta Outpost Park Bench","category":"Resources","file":"Apricop_Punch-O.png"}
+{"id":"POIAugustaOutpost_Pergola","source":"wiki.gg","new":"Smithing Station","old":"POIAugusta Outpost Pergola","category":"Resources","file":"Smithing_Station.png"}
+{"id":"POIAugustaOutpost_PineHill","source":"wiki.gg","new":"Apricop Punch-O","old":"POIAugusta Outpost Pine Hill","category":"Resources","file":"Apricop_Punch-O.png"}
+{"id":"POIAugustaOutpost_PumpkinPatch","source":"wiki.gg","new":"Apricop Punch-O","old":"POIAugusta Outpost Pumpkin Patch","category":"Resources","file":"Apricop_Punch-O.png"}
+{"id":"POIAugustaOutpost_Snackbar","source":"wiki.gg","new":"Sandbox Lab Outpost","old":"POIAugusta Outpost Snackbar","category":"Resources","file":"Sandbox_Lab_Outpost.png"}
+{"id":"POIAugustaPicnicFridgeCooler","source":"wiki.gg","new":"Cooler Box","old":"POIAugusta Picnic Fridge Cooler","category":"Resources","file":"Cooler_Box.png"}
+{"id":"POIAugustaRootAnthill","source":"wiki.gg","new":"Anthills","old":"POIAugusta Root Anthill","category":"Resources","file":"Anthills.png"}
+{"id":"POIAugusta_SadStab","source":"wiki.gg","new":"SchemeThe Sad Stab (3)","old":"POIAugusta Sad Stab","category":"Resources","file":"SchemeThe_Sad_Stab__3_.png"}
+{"id":"POIAugusta_ScarecrowEntrance","source":"wiki.gg","new":"Cookery","old":"POIAugusta Scarecrow Entrance","category":"Resources","file":"Cookery.png"}
+{"id":"POIAugustaSpiderDenAnthill_North","source":"wiki.gg","new":"Anthills","old":"POIAugusta Spider Den Anthill North","category":"Resources","file":"Anthills.png"}
+{"id":"POIAugustaSpiderDenAnthill_South","source":"wiki.gg","new":"Anthills","old":"POIAugusta Spider Den Anthill South","category":"Resources","file":"Anthills.png"}
+{"id":"POIAugustaSquirtsCarton","source":"wiki.gg","new":"Squirts Carton","old":"POIAugusta Squirts Carton","category":"Resources","file":"Squirts_Carton.png"}
+{"id":"POIAugustaTarantulaArena","source":"wiki.gg","new":"MIX.R","old":"POIAugusta Tarantula Arena","category":"Resources","file":"MIX.R.png"}
+{"id":"POIAugustaTarantulaTerrarium","source":"wiki.gg","new":"Stuffed Diving Bell Spider","old":"POIAugusta Tarantula Terrarium","category":"Resources","file":"Stuffed_Diving_Bell_Spider.png"}
+{"id":"POIAugustaToxicAnthill_East","source":"wiki.gg","new":"Anthills","old":"POIAugusta Toxic Anthill East","category":"Resources","file":"Anthills.png"}
+{"id":"POIAugustaToxicAnthill_North","source":"wiki.gg","new":"MIX.R","old":"POIAugusta Toxic Anthill North","category":"Resources","file":"MIX.R.png"}
+{"id":"POIAugustaToxicAnthill_South","source":"wiki.gg","new":"Anthills","old":"POIAugusta Toxic Anthill South","category":"Resources","file":"Anthills.png"}
+{"id":"POIAugusta_WinningJuiceBox","source":"wiki.gg","new":"Apricop Punch-O","old":"POIAugusta Winning Juice Box","category":"Resources","file":"Apricop_Punch-O.png"}
+{"id":"POIAugustaYokedGirthPackaging","source":"wiki.gg","new":"Yoked Girth Blister Pack","old":"POIAugusta Yoked Girth Packaging","category":"Resources","file":"Yoked_Girth_Blister_Pack.png"}
+{"id":"POIAugusta_YokedGirthPolaria","source":"wiki.gg","new":"Yoked Girth Statue","old":"POIAugusta Yoked Girth Polaria","category":"Resources","file":"Yoked_Girth_Statue.png"}
+{"id":"PotatoBeetleHead","source":"wiki.gg","new":"Potato Beetle Head","old":"Potato Beetle Head","category":"Resources","file":"Potato_Beetle_Head.png"}
+{"id":"PotatoBeetleShell","source":"wiki.gg","new":"Potato Beetle Shell","old":"Potato Beetle Shell","category":"Resources","file":"Potato_Beetle_Shell.png"}
+{"id":"PotatoBits","source":"wiki.gg","new":"Potato Bits","old":"Potato Bits","category":"Resources","file":"Potato_Bits.png"}
+{"id":"PotatoEye","source":"wiki.gg","new":"Potato Eye","old":"Potato Eye","category":"Resources","file":"Potato_Eye.png"}
+{"id":"MantisGreenChunk","source":"wiki.gg","new":"Praying Mantis Chunk","old":"Praying Mantis Chunk","category":"Resources","file":"Praying_Mantis_Chunk.png"}
+{"id":"MantisGreenClaw","source":"wiki.gg","new":"Praying Mantis Claw","old":"Praying Mantis Claw","category":"Resources","file":"Praying_Mantis_Claw.png"}
+{"id":"MantisGreenHead","source":"wiki.gg","new":"Praying Mantis Head","old":"Praying Mantis Head","category":"Resources","file":"Praying_Mantis_Head.png"}
+{"id":"PretzelChunk","source":"wiki.gg","new":"Pretzel Chunk","old":"Pretzel Chunk","category":"Resources","file":"Pretzel_Chunk.png"}
+{"id":"PumpkinBits","source":"wiki.gg","new":"Pumpkin Bits","old":"Pumpkin Bits","category":"Resources","file":"Pumpkin_Bits.png"}
+{"id":"PumpkinBrick","source":"wiki.gg","new":"Pumpkin Brick","old":"Pumpkin Brick","category":"Resources","file":"Pumpkin_Brick.png"}
+{"id":"PumpkinPivotNote","source":"wiki.gg","new":"Leaning Shovel","old":"Pumpkin Pivot Note","category":"Resources","file":"Leaning_Shovel.png"}
+{"id":"PumpkinSeed","source":"wiki.gg","new":"Pumpkin Seed","old":"Pumpkin Seed","category":"Resources","file":"Pumpkin_Seed.png"}
+{"id":"PumpkinSlurry","source":"wiki.gg","new":"Plant Slurry","old":"Pumpkin Slurry","category":"Resources","file":"Plant_Slurry.png"}
+{"id":"RecipeFistsNorthern","source":"wiki.gg","new":"Armor","old":"Recipe Fists Northern","category":"Resources","file":"Armor.jpg"}
+{"id":"RecipePonicPatch","source":"wiki.gg","new":"Garden Patch","old":"Recipe Ponic Patch","category":"Resources","file":"Garden_Patch.png"}
+{"id":"RecipeSpicyKatana","source":"wiki.gg","new":"Spicy Coaltana","old":"Recipe Spicy Katana","category":"Resources","file":"Spicy_Coaltana.png"}
+{"id":"CockroachPart","source":"wiki.gg","new":"Roach Chunk","old":"Roach Chunk","category":"Resources","file":"Roach_Chunk.png"}
+{"id":"CockroachHead","source":"wiki.gg","new":"Roach Head","old":"Roach Head","category":"Resources","file":"Roach_Head.png"}
+{"id":"RustBeetlePart","source":"wiki.gg","new":"Green Shield Bug Parts","old":"Rust Beetle Part","category":"Resources","file":"Green_Shield_Bug_Parts.png"}
+{"id":"SCAB_Ally","source":"wiki.gg","new":"Undershed","old":"SCAB Ally","category":"Resources","file":"Undershed.png"}
+{"id":"SCAB_Max","source":"wiki.gg","new":"Undershed","old":"SCAB Max","category":"Resources","file":"Undershed.png"}
+{"id":"SCAB_Pete","source":"wiki.gg","new":"Scarab","old":"SCAB Pete","category":"Resources","file":"Scarab.png"}
+{"id":"ScorpionSaddle","source":"wiki.gg","new":"Aphid","old":"Scorpion Saddle","category":"Resources","file":"Aphid.png"}
+{"id":"ScorpionVenom","source":"wiki.gg","new":"Scorpion Venom","old":"Scorpion Venom","category":"Resources","file":"Scorpion_Venom.png"}
+{"id":"SnackbarAnthillNote","source":"wiki.gg","new":"Anthills","old":"Snackbar Anthill Note","category":"Resources","file":"Anthills.png"}
+{"id":"SnakeScale","source":"wiki.gg","new":"Snake Scale","old":"Snake Scale","category":"Resources","file":"Snake_Scale.png"}
+{"id":"SourInsectsNote","source":"wiki.gg","new":"Sour Candy","old":"Sour Insects Note","category":"Resources","file":"Sour_Candy.png"}
+{"id":"SourPoolNote","source":"wiki.gg","new":"Sour Candy","old":"Sour Pool Note","category":"Resources","file":"Sour_Candy.png"}
+{"id":"SourResearchNote","source":"wiki.gg","new":"Sour Candy","old":"Sour Research Note","category":"Resources","file":"Sour_Candy.png"}
+{"id":"SourStorageNote","source":"wiki.gg","new":"Sour Lump","old":"Sour Storage Note","category":"Resources","file":"Sour_Lump.png"}
+{"id":"SpiderSaddle","source":"wiki.gg","new":"Ladybug Mount","old":"Spider Saddle","category":"Resources","file":"Ladybug_Mount.png"}
+{"id":"CaterpillarHide","source":"wiki.gg","new":"Spine Nub","old":"Spine Nub","category":"Resources","file":"Spine_Nub.png"}
+{"id":"StatueCheckpointNote","source":"wiki.gg","new":"Mant Statue","old":"Statue Checkpoint Note","category":"Resources","file":"Mant_Statue.png"}
+{"id":"StatueLabNote01","source":"wiki.gg","new":"Yoked Girth Statue","old":"Statue Lab Note 01","category":"Resources","file":"Yoked_Girth_Statue.png"}
+{"id":"StatueLabNote02","source":"wiki.gg","new":"Wendell Statue","old":"Statue Lab Note 02","category":"Resources","file":"Wendell_Statue.png"}
+{"id":"StatueLabNote03","source":"wiki.gg","new":"Yoked Girth Statue","old":"Statue Lab Note 03","category":"Resources","file":"Yoked_Girth_Statue.png"}
+{"id":"StatueLabNote04","source":"wiki.gg","new":"Moldorc Statue","old":"Statue Lab Note 04","category":"Resources","file":"Moldorc_Statue.png"}
+{"id":"StatueLabNote05","source":"wiki.gg","new":"Yoked Girth Statue","old":"Statue Lab Note 05","category":"Resources","file":"Yoked_Girth_Statue.png"}
+{"id":"StatueLabNote06","source":"wiki.gg","new":"Mant Statue","old":"Statue Lab Note 06","category":"Resources","file":"Mant_Statue.png"}
+{"id":"StatueLabNote07","source":"wiki.gg","new":"Wendell Statue","old":"Statue Lab Note 07","category":"Resources","file":"Wendell_Statue.png"}
+{"id":"StatueLabNote08","source":"wiki.gg","new":"Koi Statue","old":"Statue Lab Note 08","category":"Resources","file":"Koi_Statue.png"}
+{"id":"SurvivalTeleporter","source":"wiki.gg","new":"Telepotty","old":"Survival Teleporter","category":"Resources","file":"Telepotty.png"}
+{"id":"Taming_EggAnt","source":"wiki.gg","new":"Red Ant Egg","old":"Taming Egg Ant","category":"Resources","file":"Red_Ant_Egg.png"}
+{"id":"Taming_EggLadybug","source":"wiki.gg","new":"Ladybug","old":"Taming Egg Ladybug","category":"Resources","file":"Ladybug.png"}
+{"id":"TarantulaChunk","source":"wiki.gg","new":"Tarantula Chunk","old":"Tarantula Chunk","category":"Resources","file":"Tarantula_Chunk.png"}
+{"id":"TarantulaFang","source":"wiki.gg","new":"Tarantula Fang","old":"Tarantula Fang","category":"Resources","file":"Tarantula_Fang.png"}
+{"id":"TarantulaTalon","source":"wiki.gg","new":"Tarantula Talon","old":"Tarantula Talon","category":"Resources","file":"Tarantula_Talon.png"}
+{"id":"TarantulaVenom","source":"wiki.gg","new":"Tarantula Venom","old":"Tarantula Venom","category":"Resources","file":"Tarantula_Venom.png"}
+{"id":"TechChip_Ominent_Hedge","source":"wiki.gg","new":"BURG.L","old":"Tech Chip Ominent Hedge","category":"Resources","file":"BURG.L.png"}
+{"id":"TechChip_Ominent_Pergola","source":"wiki.gg","new":"BURG.L","old":"Tech Chip Ominent Pergola","category":"Resources","file":"BURG.L.png"}
+{"id":"TechChip_Ominent_PinerootAnthill","source":"wiki.gg","new":"BURG.L","old":"Tech Chip Ominent Pineroot Anthill","category":"Resources","file":"BURG.L.png"}
+{"id":"TechChip_Ominent_PumpkinPatch","source":"wiki.gg","new":"BURG.L","old":"Tech Chip Ominent Pumpkin Patch","category":"Resources","file":"BURG.L.png"}
+{"id":"TechChip_Ominent_Super_Greenhouse","source":"wiki.gg","new":"Super Tech Chip","old":"Tech Chip Ominent Super Greenhouse","category":"Resources","file":"Super_Tech_Chip.png"}
+{"id":"TechChip_Ominent_Super_NetworkCenter","source":"wiki.gg","new":"BURG.L","old":"Tech Chip Ominent Super Network Center","category":"Resources","file":"BURG.L.png"}
+{"id":"TechChip_Ominent_Super_Snackbar","source":"wiki.gg","new":"Super Tech Chip","old":"Tech Chip Ominent Super Snackbar","category":"Resources","file":"Super_Tech_Chip.png"}
+{"id":"TechChip_Ominent_Super_Stolen","source":"wiki.gg","new":"Super Tech Chip","old":"Tech Chip Ominent Super Stolen","category":"Resources","file":"Super_Tech_Chip.png"}
+{"id":"TechChip_Ominent_Super_Waterlogged","source":"wiki.gg","new":"Super Tech Chip","old":"Tech Chip Ominent Super Waterlogged","category":"Resources","file":"Super_Tech_Chip.png"}
+{"id":"TechChip_Ominent_ToxicAnthill","source":"wiki.gg","new":"BURG.L","old":"Tech Chip Ominent Toxic Anthill","category":"Resources","file":"BURG.L.png"}
+{"id":"UnsentMessageNote","source":"wiki.gg","new":"Message Notification","old":"Unsent Message Note","category":"Resources","file":"Message_Notification.png"}
+{"id":"UnstableGoo","source":"wiki.gg","new":"Unstable Goo","old":"Unstable Goo","category":"Resources","file":"Unstable_Goo.png"}
+{"id":"SpiderWolfChunk","source":"wiki.gg","new":"Wolf Spider Chunk","old":"Wolf Spider Chunk","category":"Resources","file":"Wolf_Spider_Chunk.png"}
+{"id":"SpiderWolfFang","source":"wiki.gg","new":"Wolf Spider Fang","old":"Wolf Spider Fang","category":"Resources","file":"Wolf_Spider_Fang.png"}
+{"id":"BestiaryAntBlackSoldier","source":"wiki.gg","new":"Black Soldier Ant","old":"Bestiary Ant Black Soldier","category":"Bestiary","file":"Black_Soldier_Ant.png"}
+{"id":"BestiaryAntBlackSoldierGold","source":"wiki.gg","new":"Black Soldier Ant","old":"Bestiary Ant Black Soldier Gold","category":"Bestiary","file":"Black_Soldier_Ant.png"}
+{"id":"BestiaryAntBlackSoldierORC","source":"wiki.gg","new":"Black Soldier Ant","old":"Bestiary Ant Black Soldier ORC","category":"Bestiary","file":"Black_Soldier_Ant.png"}
+{"id":"BestiaryAntBlackSoldierORCGold","source":"wiki.gg","new":"Black Soldier Ant","old":"Bestiary Ant Black Soldier ORCGold","category":"Bestiary","file":"Black_Soldier_Ant.png"}
+{"id":"BestiaryAntBlackWorker","source":"wiki.gg","new":"Black Worker Ant","old":"Bestiary Ant Black Worker","category":"Bestiary","file":"Black_Worker_Ant.png"}
+{"id":"BestiaryAntBlackWorkerGold","source":"wiki.gg","new":"Black Worker Ant","old":"Bestiary Ant Black Worker Gold","category":"Bestiary","file":"Black_Worker_Ant.png"}
+{"id":"BestiaryAntRedSoldier","source":"wiki.gg","new":"Red Soldier Ant","old":"Bestiary Ant Red Soldier","category":"Bestiary","file":"Red_Soldier_Ant.png"}
+{"id":"BestiaryAntRedSoldierGold","source":"wiki.gg","new":"Red Soldier Ant","old":"Bestiary Ant Red Soldier Gold","category":"Bestiary","file":"Red_Soldier_Ant.png"}
+{"id":"BestiaryAntRedSoldierORC","source":"wiki.gg","new":"Red Soldier Ant","old":"Bestiary Ant Red Soldier ORC","category":"Bestiary","file":"Red_Soldier_Ant.png"}
+{"id":"BestiaryAntRedSoldierORCGold","source":"wiki.gg","new":"Red Soldier Ant","old":"Bestiary Ant Red Soldier ORCGold","category":"Bestiary","file":"Red_Soldier_Ant.png"}
+{"id":"BestiaryAntRedWorker","source":"wiki.gg","new":"Red Worker Ant","old":"Bestiary Ant Red Worker","category":"Bestiary","file":"Red_Worker_Ant.png"}
+{"id":"BestiaryAntRedWorkerGold","source":"wiki.gg","new":"Red Worker Ant","old":"Bestiary Ant Red Worker Gold","category":"Bestiary","file":"Red_Worker_Ant.png"}
+{"id":"BestiaryAphid","source":"wiki.gg","new":"Aphid","old":"Bestiary Aphid","category":"Bestiary","file":"Aphid.png"}
+{"id":"BestiaryAphidGold","source":"wiki.gg","new":"Aphid","old":"Bestiary Aphid Gold","category":"Bestiary","file":"Aphid.png"}
+{"id":"BestiaryAphidWoolly","source":"wiki.gg","new":"Aphid","old":"Bestiary Aphid Woolly","category":"Bestiary","file":"Aphid.png"}
+{"id":"BestiaryAphidWoollyGold","source":"wiki.gg","new":"Aphid","old":"Bestiary Aphid Woolly Gold","category":"Bestiary","file":"Aphid.png"}
+{"id":"BestiaryBee","source":"wiki.gg","new":"Bee","old":"Bestiary Bee","category":"Bestiary","file":"Bee.png"}
+{"id":"BestiaryBeeGold","source":"wiki.gg","new":"Bee","old":"Bestiary Bee Gold","category":"Bestiary","file":"Bee.png"}
+{"id":"BestiaryBeeORC","source":"wiki.gg","new":"Bee","old":"Bestiary Bee ORC","category":"Bestiary","file":"Bee.png"}
+{"id":"BestiaryBeeORCGold","source":"wiki.gg","new":"Bee","old":"Bestiary Bee ORCGold","category":"Bestiary","file":"Bee.png"}
+{"id":"BestiaryBlueButterfly","source":"wiki.gg","new":"Blue Butterfly","old":"Bestiary Blue Butterfly","category":"Bestiary","file":"Blue_Butterfly.png"}
+{"id":"BestiaryBlueButterflyGold","source":"wiki.gg","new":"Blue Butterfly","old":"Bestiary Blue Butterfly Gold","category":"Bestiary","file":"Blue_Butterfly.png"}
+{"id":"BestiaryBlueButterflyORC","source":"wiki.gg","new":"Blue Butterfly","old":"Bestiary Blue Butterfly ORC","category":"Bestiary","file":"Blue_Butterfly.png"}
+{"id":"BestiaryBlueButterflyORCGold","source":"wiki.gg","new":"Armor","old":"Bestiary Blue Butterfly ORCGold","category":"Bestiary","file":"Armor.jpg"}
+{"id":"BestiaryBombardierGold","source":"wiki.gg","new":"Bombardier Mount","old":"Bestiary Bombardier Gold","category":"Bestiary","file":"Bombardier_Mount.png"}
+{"id":"BestiaryBombardierORCGold","source":"wiki.gg","new":"Bombardier Beetle","old":"Bestiary Bombardier ORCGold","category":"Bestiary","file":"Bombardier_Beetle.png"}
+{"id":"BestiaryBroodmother","source":"wiki.gg","new":"Broodmother","old":"Bestiary Broodmother","category":"Bestiary","file":"Broodmother.png"}
+{"id":"BestiaryBroodmotherGold","source":"wiki.gg","new":"Broodmother","old":"Bestiary Broodmother Gold","category":"Bestiary","file":"Broodmother.png"}
+{"id":"BestiaryCaterpillar","source":"wiki.gg","new":"Caterpillar","old":"Bestiary Caterpillar","category":"Bestiary","file":"Caterpillar.png"}
+{"id":"BestiaryCaterpillarGold","source":"wiki.gg","new":"Caterpillar","old":"Bestiary Caterpillar Gold","category":"Bestiary","file":"Caterpillar.png"}
+{"id":"BestiaryCockroachAdultORCGold","source":"wiki.gg","new":"Black Ant Queen Chaise","old":"Bestiary Cockroach Adult ORCGold","category":"Bestiary","file":"Black_Ant_Queen_Chaise.png"}
+{"id":"BestiaryCockroachNymph","source":"wiki.gg","new":"Cockroach Nymph","old":"Bestiary Cockroach Nymph","category":"Bestiary","file":"Cockroach_Nymph.png"}
+{"id":"BestiaryCockroachNymphGold","source":"wiki.gg","new":"Cockroach Nymph","old":"Bestiary Cockroach Nymph Gold","category":"Bestiary","file":"Cockroach_Nymph.png"}
+{"id":"BestiaryCockroachNymphORC","source":"wiki.gg","new":"Cockroach Nymph","old":"Bestiary Cockroach Nymph ORC","category":"Bestiary","file":"Cockroach_Nymph.png"}
+{"id":"BestiaryCockroachQueen","source":"wiki.gg","new":"Cockroach Queen","old":"Bestiary Cockroach Queen","category":"Bestiary","file":"Cockroach_Queen.png"}
+{"id":"BestiaryCockroachQueenGold","source":"wiki.gg","new":"Cockroach Queen","old":"Bestiary Cockroach Queen Gold","category":"Bestiary","file":"Cockroach_Queen.png"}
+{"id":"BestiaryCockroachQueenORC","source":"wiki.gg","new":"Cockroach Queen","old":"Bestiary Cockroach Queen ORC","category":"Bestiary","file":"Cockroach_Queen.png"}
+{"id":"BestiaryCricket","source":"wiki.gg","new":"Cricket","old":"Bestiary Cricket","category":"Bestiary","file":"Cricket.png"}
+{"id":"BestiaryCricketGold","source":"wiki.gg","new":"Cricket","old":"Bestiary Cricket Gold","category":"Bestiary","file":"Cricket.png"}
+{"id":"BestiaryCricketOGRE","source":"wiki.gg","new":"Cricket","old":"Bestiary Cricket OGRE","category":"Bestiary","file":"Cricket.png"}
+{"id":"BestiaryCricketOGRE_Gold","source":"wiki.gg","new":"Cricket","old":"Bestiary Cricket OGRE Gold","category":"Bestiary","file":"Cricket.png"}
+{"id":"BestiaryCricketORC","source":"wiki.gg","new":"Cricket","old":"Bestiary Cricket ORC","category":"Bestiary","file":"Cricket.png"}
+{"id":"BestiaryCrowDummy","source":"wiki.gg","new":"Crow","old":"Bestiary Crow Dummy","category":"Bestiary","file":"Crow.png"}
+{"id":"BestiaryEarwig","source":"wiki.gg","new":"Earwig","old":"Bestiary Earwig","category":"Bestiary","file":"Earwig.png"}
+{"id":"BestiaryEarwigGold","source":"wiki.gg","new":"Earwig","old":"Bestiary Earwig Gold","category":"Bestiary","file":"Earwig.png"}
+{"id":"BestiaryEarwigOGRE","source":"wiki.gg","new":"Earwig","old":"Bestiary Earwig OGRE","category":"Bestiary","file":"Earwig.png"}
+{"id":"BestiaryEarwigOGRE_Gold","source":"wiki.gg","new":"Earwig","old":"Bestiary Earwig OGRE Gold","category":"Bestiary","file":"Earwig.png"}
+{"id":"BestiaryEarwigORC","source":"wiki.gg","new":"Earwig","old":"Bestiary Earwig ORC","category":"Bestiary","file":"Earwig.png"}
+{"id":"BestiaryFirefly","source":"wiki.gg","new":"Firefly","old":"Bestiary Firefly","category":"Bestiary","file":"Firefly.png"}
+{"id":"BestiaryFireflyGold","source":"wiki.gg","new":"Firefly","old":"Bestiary Firefly Gold","category":"Bestiary","file":"Firefly.png"}
+{"id":"BestiaryFireflyOrc","source":"wiki.gg","new":"Firefly","old":"Bestiary Firefly Orc","category":"Bestiary","file":"Firefly.png"}
+{"id":"BestiaryFireflyOrcGold","source":"wiki.gg","new":"Firefly","old":"Bestiary Firefly Orc Gold","category":"Bestiary","file":"Firefly.png"}
+{"id":"BestiaryGnat","source":"wiki.gg","new":"Gnat","old":"Bestiary Gnat","category":"Bestiary","file":"Gnat.png"}
+{"id":"BestiaryGnatGold","source":"wiki.gg","new":"Gnat","old":"Bestiary Gnat Gold","category":"Bestiary","file":"Gnat.png"}
+{"id":"BestiaryGrub","source":"wiki.gg","new":"Grub","old":"Bestiary Grub","category":"Bestiary","file":"Grub.png"}
+{"id":"BestiaryGrubGold","source":"wiki.gg","new":"Grub","old":"Bestiary Grub Gold","category":"Bestiary","file":"Grub.png"}
+{"id":"BestiaryLadybug","source":"wiki.gg","new":"Ladybug","old":"Bestiary Ladybug","category":"Bestiary","file":"Ladybug.png"}
+{"id":"BestiaryLadybugGold","source":"wiki.gg","new":"Ladybug","old":"Bestiary Ladybug Gold","category":"Bestiary","file":"Ladybug.png"}
+{"id":"BestiaryLadybugORC","source":"wiki.gg","new":"Ladybug","old":"Bestiary Ladybug ORC","category":"Bestiary","file":"Ladybug.png"}
+{"id":"BestiaryLadybugORCGold","source":"wiki.gg","new":"Ladybug","old":"Bestiary Ladybug ORCGold","category":"Bestiary","file":"Ladybug.png"}
+{"id":"BestiaryLarva","source":"wiki.gg","new":"Larva","old":"Bestiary Larva","category":"Bestiary","file":"Larva.png"}
+{"id":"BestiaryLarvaGold","source":"wiki.gg","new":"Larva","old":"Bestiary Larva Gold","category":"Bestiary","file":"Larva.png"}
+{"id":"BestiaryLarvaORC","source":"wiki.gg","new":"Larva","old":"Bestiary Larva ORC","category":"Bestiary","file":"Larva.png"}
+{"id":"BestiaryLarvaORCGold","source":"wiki.gg","new":"Larva","old":"Bestiary Larva ORCGold","category":"Bestiary","file":"Larva.png"}
+{"id":"BestiaryMiteGold","source":"wiki.gg","new":"Lawn Mite","old":"Bestiary Mite Gold","category":"Bestiary","file":"Lawn_Mite.png"}
+{"id":"BestiaryMosquito","source":"wiki.gg","new":"Mosquito","old":"Bestiary Mosquito","category":"Bestiary","file":"Mosquito.png"}
+{"id":"BestiaryMosquitoGold","source":"wiki.gg","new":"Mosquito","old":"Bestiary Mosquito Gold","category":"Bestiary","file":"Mosquito.png"}
+{"id":"BestiaryMosquitoORC","source":"wiki.gg","new":"Mosquito","old":"Bestiary Mosquito ORC","category":"Bestiary","file":"Mosquito.png"}
+{"id":"BestiaryMosquitoORCGold","source":"wiki.gg","new":"Mosquito","old":"Bestiary Mosquito ORCGold","category":"Bestiary","file":"Mosquito.png"}
+{"id":"BestiaryNorthernScorpion","source":"wiki.gg","new":"Northern Scorpion","old":"Bestiary Northern Scorpion","category":"Bestiary","file":"Northern_Scorpion.png"}
+{"id":"BestiaryNorthernScorpionGold","source":"wiki.gg","new":"Northern Scorpion","old":"Bestiary Northern Scorpion Gold","category":"Bestiary","file":"Northern_Scorpion.png"}
+{"id":"BestiaryNorthernScorpionJrORCGold","source":"wiki.gg","new":"Armor","old":"Bestiary Northern Scorpion Jr ORCGold","category":"Bestiary","file":"Armor.jpg"}
+{"id":"BestiaryNorthernScorpionOGRE","source":"wiki.gg","new":"Northern Scorpion","old":"Bestiary Northern Scorpion OGRE","category":"Bestiary","file":"Northern_Scorpion.png"}
+{"id":"BestiaryNorthernScorpionOGRE_Gold","source":"wiki.gg","new":"Northern Scorpion","old":"Bestiary Northern Scorpion OGRE Gold","category":"Bestiary","file":"Northern_Scorpion.png"}
+{"id":"BestiaryNorthernScorpionORC","source":"wiki.gg","new":"Northern Scorpion","old":"Bestiary Northern Scorpion ORC","category":"Bestiary","file":"Northern_Scorpion.png"}
+{"id":"BestiaryNorthernScorpionORCGold","source":"wiki.gg","new":"Armor","old":"Bestiary Northern Scorpion ORCGold","category":"Bestiary","file":"Armor.jpg"}
+{"id":"BestiaryPotatoBeetle","source":"wiki.gg","new":"Potato Beetle","old":"Bestiary Potato Beetle","category":"Bestiary","file":"Potato_Beetle.png"}
+{"id":"BestiaryPotatoBeetleGold","source":"wiki.gg","new":"Potato Beetle","old":"Bestiary Potato Beetle Gold","category":"Bestiary","file":"Potato_Beetle.png"}
+{"id":"BestiaryPotatoBeetleORC","source":"wiki.gg","new":"Potato Beetle","old":"Bestiary Potato Beetle ORC","category":"Bestiary","file":"Potato_Beetle.png"}
+{"id":"BestiaryRustBeetle","source":"wiki.gg","new":"Rust Beetle","old":"Bestiary Rust Beetle","category":"Bestiary","file":"Rust_Beetle.png"}
+{"id":"BestiaryRustBeetleGold","source":"wiki.gg","new":"Rust Beetle","old":"Bestiary Rust Beetle Gold","category":"Bestiary","file":"Rust_Beetle.png"}
+{"id":"BestiaryRustBeetleOGRE","source":"wiki.gg","new":"Rust Beetle","old":"Bestiary Rust Beetle OGRE","category":"Bestiary","file":"Rust_Beetle.png"}
+{"id":"BestiaryRustBeetleOGRE_Gold","source":"wiki.gg","new":"Rust Beetle","old":"Bestiary Rust Beetle OGRE Gold","category":"Bestiary","file":"Rust_Beetle.png"}
+{"id":"BestiaryRustBeetleORC","source":"wiki.gg","new":"Rust Beetle","old":"Bestiary Rust Beetle ORC","category":"Bestiary","file":"Rust_Beetle.png"}
+{"id":"BestiaryRustBeetleORCGold","source":"wiki.gg","new":"Rust (Node)","old":"Bestiary Rust Beetle ORCGold","category":"Bestiary","file":"Rust__Node_.png"}
+{"id":"BestiarySnailBig","source":"wiki.gg","new":"Big Feather Peaked Dome","old":"Bestiary Snail Big","category":"Bestiary","file":"Big_Feather_Peaked_Dome.png"}
+{"id":"BestiarySnailBigGold","source":"wiki.gg","new":"Black Ox Beetle","old":"Bestiary Snail Big Gold","category":"Bestiary","file":"Black_Ox_Beetle.png"}
+{"id":"BestiarySnailSmall","source":"wiki.gg","new":"Spiny Water Flea","old":"Bestiary Snail Small","category":"Bestiary","file":"Spiny_Water_Flea.png"}
+{"id":"BestiarySnakeDummy","source":"wiki.gg","new":"Armor Dummy","old":"Bestiary Snake Dummy","category":"Bestiary","file":"Armor_Dummy.png"}
+{"id":"BestiarySpiderOrb","source":"wiki.gg","new":"Orb Weaver","old":"Bestiary Spider Orb","category":"Bestiary","file":"Orb_Weaver.png"}
+{"id":"BestiarySpiderWolf","source":"wiki.gg","new":"Wolf Spider Mount","old":"Bestiary Spider Wolf","category":"Bestiary","file":"Wolf_Spider_Mount.png"}
+{"id":"BestiarySpiderWolfGold","source":"wiki.gg","new":"Wolf Spider","old":"Bestiary Spider Wolf Gold","category":"Bestiary","file":"Wolf_Spider.png"}
+{"id":"BestiarySpiderWolfORC","source":"wiki.gg","new":"Wolf Spider","old":"Bestiary Spider Wolf ORC","category":"Bestiary","file":"Wolf_Spider.png"}
+{"id":"BestiarySpiderWolfORCGold","source":"wiki.gg","new":"Wolf Spider Mount","old":"Bestiary Spider Wolf ORCGold","category":"Bestiary","file":"Wolf_Spider_Mount.png"}
+{"id":"BestiarySpiderling","source":"wiki.gg","new":"Spiderling","old":"Bestiary Spiderling","category":"Bestiary","file":"Spiderling.png"}
+{"id":"BestiarySpiderlingGold","source":"wiki.gg","new":"Spiderling","old":"Bestiary Spiderling Gold","category":"Bestiary","file":"Spiderling.png"}
+{"id":"BestiarySpiderlingORC","source":"wiki.gg","new":"Spiderling","old":"Bestiary Spiderling ORC","category":"Bestiary","file":"Spiderling.png"}
+{"id":"BestiarySpiderlingORCGold","source":"wiki.gg","new":"Spiderling","old":"Bestiary Spiderling ORCGold","category":"Bestiary","file":"Spiderling.png"}
+{"id":"BestiaryStinkbug","source":"wiki.gg","new":"Stinkbug","old":"Bestiary Stinkbug","category":"Bestiary","file":"Stinkbug.png"}
+{"id":"BestiaryStinkbugGold","source":"wiki.gg","new":"Stinkbug","old":"Bestiary Stinkbug Gold","category":"Bestiary","file":"Stinkbug.png"}
+{"id":"BestiaryStinkbugORC","source":"wiki.gg","new":"Stinkbug","old":"Bestiary Stinkbug ORC","category":"Bestiary","file":"Stinkbug.png"}
+{"id":"BestiaryStinkbugORCGold","source":"wiki.gg","new":"Stinkbug","old":"Bestiary Stinkbug ORCGold","category":"Bestiary","file":"Stinkbug.png"}
+{"id":"BestiaryWasp","source":"wiki.gg","new":"Wasp","old":"Bestiary Wasp","category":"Bestiary","file":"Wasp.png"}
+{"id":"BestiaryWaspDrone","source":"wiki.gg","new":"Wasp Drone","old":"Bestiary Wasp Drone","category":"Bestiary","file":"Wasp_Drone.png"}
+{"id":"BestiaryWaspDroneGold","source":"wiki.gg","new":"Wasp Drone","old":"Bestiary Wasp Drone Gold","category":"Bestiary","file":"Wasp_Drone.png"}
+{"id":"BestiaryWaspDroneOGRE","source":"wiki.gg","new":"Wasp Drone","old":"Bestiary Wasp Drone OGRE","category":"Bestiary","file":"Wasp_Drone.png"}
+{"id":"BestiaryWaspDroneOGRE_Gold","source":"wiki.gg","new":"Wasp Drone","old":"Bestiary Wasp Drone OGRE Gold","category":"Bestiary","file":"Wasp_Drone.png"}
+{"id":"BestiaryWaspDroneORC","source":"wiki.gg","new":"Wasp Drone","old":"Bestiary Wasp Drone ORC","category":"Bestiary","file":"Wasp_Drone.png"}
+{"id":"BestiaryWaspDroneORCGold","source":"wiki.gg","new":"Wasp Drone","old":"Bestiary Wasp Drone ORCGold","category":"Bestiary","file":"Wasp_Drone.png"}
+{"id":"BestiaryWaspGold","source":"wiki.gg","new":"Wasp","old":"Bestiary Wasp Gold","category":"Bestiary","file":"Wasp.png"}
+{"id":"BestiaryWaspOGRE","source":"wiki.gg","new":"Wasp","old":"Bestiary Wasp OGRE","category":"Bestiary","file":"Wasp.png"}
+{"id":"BestiaryWaspOGRE_Gold","source":"wiki.gg","new":"Wasp","old":"Bestiary Wasp OGRE Gold","category":"Bestiary","file":"Wasp.png"}
+{"id":"BestiaryWaspORC","source":"wiki.gg","new":"Wasp","old":"Bestiary Wasp ORC","category":"Bestiary","file":"Wasp.png"}
+{"id":"BestiaryWaspORCGold","source":"wiki.gg","new":"Wasp","old":"Bestiary Wasp ORCGold","category":"Bestiary","file":"Wasp.png"}
+{"id":"BestiaryWeevil","source":"wiki.gg","new":"Weevil","old":"Bestiary Weevil","category":"Bestiary","file":"Weevil.png"}
+{"id":"BestiaryWeevilGold","source":"wiki.gg","new":"Weevil","old":"Bestiary Weevil Gold","category":"Bestiary","file":"Weevil.png"}
+{"id":"BestiaryWeevilORC","source":"wiki.gg","new":"Weevil","old":"Bestiary Weevil ORC","category":"Bestiary","file":"Weevil.png"}
+{"id":"BestiaryWeevilORCGold","source":"wiki.gg","new":"Weevil","old":"Bestiary Weevil ORCGold","category":"Bestiary","file":"Weevil.png"}

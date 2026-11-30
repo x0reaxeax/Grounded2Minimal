@@ -84,6 +84,15 @@
     <ClInclude Include="PlayerCache.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="HttpRemote.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RemoteCatalogData.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RemoteUiHtml.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp">
@@ -159,6 +168,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="PlayerCache.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="HttpRemote.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

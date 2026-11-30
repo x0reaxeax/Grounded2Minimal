@@ -83,6 +83,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>ws2_32.lib;iphlpapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
       <Message>Increment Build Number</Message>
@@ -102,6 +103,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>ws2_32.lib;iphlpapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
       <Message>Increment Build Number</Message>
@@ -124,6 +126,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>ws2_32.lib;iphlpapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
       <Message>Increment Build Number</Message>
@@ -146,6 +149,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>ws2_32.lib;iphlpapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
       <Message>Increment Build Number</Message>
@@ -158,6 +162,9 @@
     <ClInclude Include="CoreUtils.hpp" />
     <ClInclude Include="Grounded2Minimal.hpp" />
     <ClInclude Include="HookManager.hpp" />
+    <ClInclude Include="HttpRemote.hpp" />
+    <ClInclude Include="RemoteCatalogData.hpp" />
+    <ClInclude Include="RemoteUiHtml.hpp" />
     <ClInclude Include="Interpreter.hpp" />
     <ClInclude Include="ItemSpawner.hpp" />
     <ClInclude Include="Logging.hpp" />
@@ -181,6 +188,7 @@
     <ClCompile Include="CoreUtils.cpp" />
     <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="HookManager.cpp" />
+    <ClCompile Include="HttpRemote.cpp" />
     <ClCompile Include="Interpreter.cpp" />
     <ClCompile Include="ItemSpawner.cpp" />
     <ClCompile Include="Logging.cpp" />

@@ -6,6 +6,7 @@
 #include "ItemSpawner.hpp"
 #include "CoreUtils.hpp"
 #include "Command.hpp"
+#include <chrono>
 #include <iostream>
 
 namespace Command {
@@ -23,6 +24,17 @@ namespace Command {
         CommandBufferCondition.wait(lock, []() {
             return !CommandBufferCookedForExecution.load();
         });
+    }
+
+    bool WaitForCommandBufferReady(uint32_t uTimeoutMs) {
+        std::unique_lock<std::mutex> lock(CommandBufferMutex);
+        return CommandBufferCondition.wait_for(
+            lock,
+            std::chrono::milliseconds(uTimeoutMs),
+            []() {
+                return !CommandBufferCookedForExecution.load();
+            }
+        );
     }
 
     void __gamethread ProcessCommands(void) {
@@ -73,17 +85,23 @@ namespace Command {
                     break;
                 }
 
-                CheatManager::Summon::BufferParamsSummon* lpParams = 
+                CheatManager::Summon::BufferParamsSummon* lpParams =
                     static_cast<CheatManager::Summon::BufferParamsSummon*>(localBuffer.Params);
-                
-                if (nullptr == lpParams->lpLocalPlayerController) {
+
+                // Always resolve the controller on the game thread — callers may
+                // queue summons from the HTTP / console thread without a live pointer.
+                SDK::APlayerController* lpController = lpParams->lpLocalPlayerController;
+                if (nullptr == lpController) {
+                    lpController = UnrealUtils::GetLocalPlayerController();
+                }
+                if (nullptr == lpController) {
                     LogError("ProcessEvent", "CmdIdSummon: LocalPlayerController is null");
                     break;
                 }
 
-                lpParams->lpLocalPlayerController->EnableCheats();
+                lpController->EnableCheats();
 
-                SDK::UCheatManager *lpCheatManager = lpParams->lpLocalPlayerController->CheatManager;
+                SDK::UCheatManager *lpCheatManager = lpController->CheatManager;
                 if (nullptr == lpCheatManager) {
                     LogError(
                         "ProcessEvent",
@@ -91,7 +109,7 @@ namespace Command {
                     );
                     break;
                 }
-                
+
                 LogMessage(
                     "ProcessEvent",
                     "Summon - Player ID: " + std::to_string(lpParams->iPlayerId) +
