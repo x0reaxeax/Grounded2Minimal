@@ -196,7 +196,6 @@ $html2 = $html2.Replace(
 )
 
 $html2 = $html2.Replace(
-  '<p>Tap a tile — no cryptic names required</p>',
   '<p>Standalone web UI — connect to the DLL API or work offline</p>'
 )
 

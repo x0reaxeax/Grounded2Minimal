@@ -100,6 +100,8 @@ button:active { transform:scale(.98); }
 #statusLine.ok { color:var(--good); }
 #statusLine.err { color:#e7a79c; }
 .empty { color:var(--muted); padding:18px 8px; text-align:center; }
+.recents { margin-top:10px; }
+.recents-label { color:var(--muted); font-size:.78rem; margin:0 0 6px; font-weight:650; }
 .hidden { display:none !important; }
 .countbox { display:flex; align-items:center; gap:8px; }
 .countbox input { width:84px; }
@@ -108,7 +110,6 @@ button:active { transform:scale(.98); }
 <body>
 <header>
   <h1>Grounded 2 Remote</h1>
-  <p>Tap a tile — no cryptic names required</p>
 </header>
 <div class="badges" id="badges"></div>
 
@@ -134,6 +135,10 @@ button:active { transform:scale(.98); }
     <select id="player"></select>
     <label for="itemSearch">Search</label>
     <input id="itemSearch" placeholder="Blueberry, ant armor, mint…"/>
+    <div id="itemRecents" class="recents hidden">
+      <div class="recents-label">Recents</div>
+      <div class="grid" id="itemRecentsGrid"></div>
+    </div>
     <div class="subtabs" id="itemCats"></div>
     <div class="grid" id="itemGrid"></div>
     <div class="empty hidden" id="itemEmpty">No items in this category</div>
@@ -200,6 +205,9 @@ let selectedSummon = null;
 let itemCat = 'Resources';
 let summonCat = 'Creatures';
 let activeTab = 'items';
+const RECENT_KEY = 'g2m_recent_spawns';
+const RECENT_MAX = 10;
+let recentSpawns = [];
 
 const $ = (id) => document.getElementById(id);
 const statusLine = $('statusLine');
@@ -271,6 +279,58 @@ function itemMeta(id) {
   const hit = itemMap[id];
   if (hit) return { id, label: hit[0] || friendlyFromId(id), category: hit[1] || 'Other' };
   return { id, label: friendlyFromId(id), category: 'Other' };
+}
+
+function loadRecentSpawns() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+    if (!Array.isArray(raw)) return [];
+    return raw.filter(r => r && typeof r.id === 'string').slice(0, RECENT_MAX);
+  } catch {
+    return [];
+  }
+}
+recentSpawns = loadRecentSpawns();
+function saveRecentSpawns() {
+  localStorage.setItem(RECENT_KEY, JSON.stringify(recentSpawns.slice(0, RECENT_MAX)));
+}
+function pushRecentSpawn(item) {
+  if (!item || !item.id) return;
+  recentSpawns = [
+    { id: item.id, label: item.label || friendlyFromId(item.id) },
+    ...recentSpawns.filter(r => r.id !== item.id)
+  ].slice(0, RECENT_MAX);
+  saveRecentSpawns();
+  renderRecents();
+}
+function renderRecents() {
+  const root = $('itemRecents');
+  const grid = $('itemRecentsGrid');
+  if (!root || !grid) return;
+  if (!recentSpawns.length) {
+    root.classList.add('hidden');
+    grid.innerHTML = '';
+    return;
+  }
+  root.classList.remove('hidden');
+  grid.innerHTML = '';
+  for (const r of recentSpawns) {
+    const meta = (availableItems.has(r.id) || itemMap[r.id]) ? itemMeta(r.id) : {
+      id: r.id,
+      label: r.label || friendlyFromId(r.id),
+      category: 'Recent'
+    };
+    const btn = makeTile(meta.label, meta.category, !!(selectedItem && selectedItem.id === meta.id));
+    btn.onclick = () => {
+      selectedItem = meta;
+      selectedSummon = null;
+      updateActionBar();
+      renderItemGrid();
+      renderSummonGrid();
+      renderRecents();
+    };
+    grid.appendChild(btn);
+  }
 }
 
 function classifySummon(id) {
@@ -395,9 +455,11 @@ function renderItemGrid() {
       updateActionBar();
       renderItemGrid();
       renderSummonGrid();
+      renderRecents();
     };
     grid.appendChild(btn);
   }
+  renderRecents();
 }
 
 function renderSummonGrid() {
@@ -450,6 +512,17 @@ function setTab(tab) {
   if (tab === 'summon') { selectedItem = null; }
   if (tab === 'items') { selectedSummon = null; }
   updateActionBar();
+  if (tab === 'settings') refreshSettings();
+}
+
+async function refreshSettings() {
+  try {
+    const status = await api('/api/status');
+    renderBadges(status);
+    renderToggles(status.settings || {});
+  } catch (e) {
+    setStatus(e.message, false);
+  }
 }
 
 async function refreshAll() {
@@ -514,6 +587,7 @@ $('actionBtn').onclick = async () => {
       count: parseInt($('count').value, 10) || 1
     };
     await api('/api/spawn', { method:'POST', body: JSON.stringify(body) });
+    pushRecentSpawn(selectedItem);
     setStatus('Spawned ' + body.count + '× ' + selectedItem.label, true);
   } catch (e) { setStatus(e.message, false); }
 };

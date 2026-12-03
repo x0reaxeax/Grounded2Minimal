@@ -717,10 +717,13 @@ namespace HttpRemote {
             } else if (szKey == "buildanywhere") {
                 g_GameOptions.BuildAnywhere.store(bValue, std::memory_order_release);
             } else if (szKey == "handygnat") {
+                g_GameOptions.GameStatics.HandyGnatForceEnable.store(bValue, std::memory_order_release);
                 CheatManager::StaticCheats::ToggleHandyGnat(bValue);
             } else if (szKey == "autocompletebuildings") {
+                g_GameOptions.GameStatics.AutoCompleteBuildings.store(bValue, std::memory_order_release);
                 CheatManager::StaticCheats::ToggleAutoCompleteBuildings(bValue);
             } else if (szKey == "buildingintegrity") {
+                g_GameOptions.GameStatics.BuildingIntegrity.store(bValue, std::memory_order_release);
                 CheatManager::StaticCheats::ToggleBuildingIntegrity(bValue);
             } else {
                 return JsonError(404, "Unknown setting key");

@@ -52,15 +52,35 @@ button { border:none; background:linear-gradient(180deg,#6fa856,#4f7d3d); font-w
 button.secondary { background:#314536; border:1px solid var(--line); }
 button.danger { background:linear-gradient(180deg,#c45c4a,#9a3f32); }
 button:active { transform:scale(.98); }
-.subtabs {
-  display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 10px;
+.cat-list { display:grid; gap:8px; margin-top:10px; }
+.cat {
+  border:1px solid var(--line); border-radius:12px; background:#182419; overflow:hidden;
 }
-.subtab {
-  flex:1 1 auto; border:1px solid var(--line); background:#182419; color:var(--muted);
-  border-radius:10px; padding:8px 10px; min-height:40px; cursor:pointer; font-weight:650;
-  font-size:.82rem; text-align:center;
+.cat-header {
+  width:100%; min-height:44px; border:none; border-radius:0; background:transparent;
+  color:var(--text); display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 12px; font-weight:700; font-size:.92rem; cursor:pointer; text-align:left;
 }
-.subtab.active { color:var(--text); border-color:var(--accent); background:#243528; }
+.cat-header:hover { background:#1e2c20; }
+.cat-header .cat-title { display:flex; align-items:center; gap:8px; min-width:0; }
+.cat-header .cat-count {
+  color:var(--muted); font-weight:650; font-size:.78rem; background:var(--chip);
+  border:1px solid var(--line); border-radius:999px; padding:.15rem .5rem; flex:0 0 auto;
+}
+.cat-header .chev {
+  color:var(--muted); font-size:.85rem; transition:transform .15s ease; flex:0 0 auto;
+}
+.cat.open > .cat-header .chev { transform:rotate(90deg); color:var(--accent); }
+.cat-body { display:none; padding:8px; }
+.cat.open > .cat-body { display:block; }
+.cat.sub {
+  border:1px solid #2c4030; border-radius:10px; background:#142016; margin-top:6px;
+}
+.cat.sub > .cat-header {
+  min-height:38px; padding:8px 10px; font-size:.86rem; font-weight:650; color:var(--muted);
+}
+.cat.sub.open > .cat-header { color:var(--text); }
+.cat.sub > .cat-body { padding:8px 6px 6px; }
 .grid {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
 }
@@ -103,20 +123,31 @@ button:active { transform:scale(.98); }
 #statusLine.ok { color:var(--good); }
 #statusLine.err { color:#e7a79c; }
 .empty { color:var(--muted); padding:18px 8px; text-align:center; }
+.recents { margin-top:10px; }
+.recents-label { color:var(--muted); font-size:.78rem; margin:0 0 6px; font-weight:650; }
 .hidden { display:none !important; }
 .countbox { display:flex; align-items:center; gap:8px; }
 .countbox input { width:84px; }
+.header-row { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.header-row > div { min-width:0; flex:1; }
+#connBtn {
+  width:auto; min-height:36px; flex:0 0 auto; padding:8px 12px; font-size:.78rem; font-weight:700;
+  background:#314536; border:1px solid var(--line); border-radius:10px; white-space:nowrap;
+}
+#connBtn:hover { border-color:var(--accent); color:var(--accent); }
 </style>
 </head>
 <body>
-<header>
-  <h1>Grounded 2 Remote</h1>
-  <p>Tap a tile â€” no cryptic names required</p>
+<header class="header-row">
+  <div>
+    <h1>Grounded 2 Remote</h1>
+  </div>
+  <button type="button" id="connBtn" class="hidden" title="Change API connection">Connection</button>
 </header>
 <div class="badges" id="badges"></div>
 
-<section class="card" id="authBox">
-  <h2>Access token</h2>
+<section class="card hidden" id="authBox">
+  <h2>Connection</h2>
   <label for="apiInput">DLL API base (blank = same origin)</label>
   <input id="apiInput" autocomplete="off" spellcheck="false" placeholder="http://192.168.x.x:8765"/>
   <div style="height:8px"></div>
@@ -145,9 +176,12 @@ button:active { transform:scale(.98); }
     <select id="player"></select>
     <label for="itemSearch">Search</label>
     <input id="itemSearch" placeholder="Blueberry, ant armor, mint..."/>
-    <div class="subtabs" id="itemCats"></div>
-    <div class="grid" id="itemGrid"></div>
-    <div class="empty hidden" id="itemEmpty">No items in this category</div>
+    <div id="itemRecents" class="recents hidden">
+      <div class="recents-label">Recents</div>
+      <div class="grid" id="itemRecentsGrid"></div>
+    </div>
+    <div class="cat-list" id="itemSections"></div>
+    <div class="empty hidden" id="itemEmpty">No matching items</div>
   </div>
 </section>
 
@@ -157,9 +191,8 @@ button:active { transform:scale(.98); }
     <p style="margin:0 0 8px;color:var(--muted);font-size:.85rem">Creatures and fun props. Can crash if you summon weird stuff.</p>
     <label for="summonSearch">Search</label>
     <input id="summonSearch" placeholder="Ant, juicebox, spider..."/>
-    <div class="subtabs" id="summonCats"></div>
-    <div class="grid" id="summonGrid"></div>
-    <div class="empty hidden" id="summonEmpty">No summons available yet</div>
+    <div class="cat-list" id="summonSections"></div>
+    <div class="empty hidden" id="summonEmpty">No matching summons</div>
   </div>
 </section>
 
@@ -200,7 +233,17 @@ if (token) localStorage.setItem('g2m_token', token);
 // Standalone mode: point at the injected DLL API, or run fully offline from data/inventory.json
 let apiBase = (params.get('api') || localStorage.getItem('g2m_api') || '').replace(/\/$/, '');
 if (apiBase) localStorage.setItem('g2m_api', apiBase);
-let offlineMode = params.get('offline') === '1' || params.get('offline') === 'true' || localStorage.getItem('g2m_offline') === '1';
+// Explicit ?offline=1 wins; explicit ?api= without offline forces live (clears sticky offline from serve.ps1).
+const offlineParam = params.get('offline');
+let offlineMode;
+if (offlineParam === '1' || offlineParam === 'true') {
+  offlineMode = true;
+} else if (offlineParam === '0' || offlineParam === 'false' || params.has('api')) {
+  offlineMode = false;
+  localStorage.setItem('g2m_offline', '0');
+} else {
+  offlineMode = localStorage.getItem('g2m_offline') === '1';
+}
 let inventoryCache = null;
 
 async function loadInventory() {
@@ -225,20 +268,37 @@ function resolveIconUrl(id, label) {
   return '';
 }
 
-const ITEM_CAT_ORDER = ['Weapons & Tools','Armor','Trinkets','Healing','Food & Drink','Resources','Upgrades','Bestiary','Other'];
+// Match Metaforge database browse hierarchy (spawnable item cats only).
+const ITEM_CAT_ORDER = ['Weapons','Ammo & Throwables','Armor','Trinkets','Consumables','Materials','Key Items','Other'];
+const ITEM_SUBCAT_ORDER = {
+  'Key Items': ['Bestiary','Audio Logs','Notes','Optical Disks','Recipes','Landmarks','Tools','SCA.B 2K','Quest Items'],
+  'Consumables': ['Meals','Smoothies','Food','Healing','Drinks'],
+  'Ammo & Throwables': ['Arrows','Throwables','Bait','Splotches','Turret / Cannon Ammo','Light Sources','Other'],
+  'Weapons': ['Melee','Ranged','Shields','Other'],
+  'Materials': ['Creature Parts','Natural Resources','Upgrades','Other'],
+};
 const SUMMON_CAT_ORDER = ['Creatures','Bosses','Fun','Other'];
+const HIDDEN_ITEMS = new Set([
+  'FoundersPack_Skin_Rogue_Head', // Rogue Bandana - non-functional in spawn UI
+]);
 const NOISE = /(GOAP|Component|Manager|Convo|Camera|Equippable|Anim|PostProcess|Widget|WBP_|Settings|Teleporter|Damage|Spline|Speaker|Blocker|Arena|Door|StandIn|Watch|Meat_Prop|Sticky|Silk|IK_|Nav|Buggy$|DeadBug|Part_|Leg_|Head_|Body_|Abdomen|Death|AI_|VFX_|UGC_|Trigger_|Hazard_|Loot)/i;
 const CREATURE_RE = /(Ant|Aphid|Bee|Bombardier|Butterfly|Caterpillar|Centipede|Cockroach|Firefly|Gnat|Grub|Ladybug|Larva|Mantis|Mite|Mosquito|Roach|Roly|RustBeetle|Scorpion|Snail|Spider|Stink|Termite|Tick|Wasp|WaterFlea|Weevil|Wolf|Wooly|ORC|Orc)/i;
 
-let itemMap = {};          // id -> [label, category]
+let itemMap = {};          // id -> [label, category, subcategory?]
 let summonDefs = [];       // curated
 let availableItems = new Set();
 let availableClasses = new Set();
 let selectedItem = null;
 let selectedSummon = null;
-let itemCat = 'Weapons & Tools';
-let summonCat = 'Creatures';
+let itemExpanded = new Set();
+let itemSubExpanded = new Set();
+let summonExpanded = new Set();
+let itemExpandInit = false;
+let summonExpandInit = false;
 let activeTab = 'items';
+const RECENT_KEY = 'g2m_recent_spawns';
+const RECENT_MAX = 10;
+let recentSpawns = [];
 
 const $ = (id) => document.getElementById(id);
 const statusLine = $('statusLine');
@@ -269,7 +329,7 @@ async function api(path, opts={}) {
   let data = {};
   let parseOk = false;
   try { data = JSON.parse(text); parseOk = true; } catch {}
-  if (res.status === 401) { $('authBox').classList.remove('hidden'); throw new Error('Unauthorized - enter access token'); }
+  if (res.status === 401) { showConnectionPanel(true); throw new Error('Unauthorized - enter access token'); }
   if (res.status === 403) throw new Error((data && data.error) || 'Host authority required - you must be the session host');
   if (!res.ok) throw new Error((data && data.error) || ('HTTP ' + res.status));
   if (!parseOk) {
@@ -313,12 +373,20 @@ function attachWikiIcon(imgEl, fallbackEl, label, id) {
     fallbackEl.textContent = (label || '?').trim().charAt(0).toUpperCase() || '?';
   };
   showFallback();
-  if (offlineMode) {
-    const url = resolveIconUrl(id, label);
-    if (!url) return;
+  // Prefer curated Metaforge icon map from inventory.json (works offline and live).
+  const mappedLocal = inventoryCache && inventoryCache.icons && inventoryCache.icons[id];
+  const localUrl = resolveIconUrl(id, label);
+  if (mappedLocal && localUrl) {
     imgEl.onload = () => { fallbackEl.style.display = 'none'; imgEl.style.display = 'block'; };
     imgEl.onerror = showFallback;
-    imgEl.src = url;
+    imgEl.src = localUrl;
+    return;
+  }
+  if (offlineMode) {
+    if (!localUrl) return;
+    imgEl.onload = () => { fallbackEl.style.display = 'none'; imgEl.style.display = 'block'; };
+    imgEl.onerror = showFallback;
+    imgEl.src = localUrl;
     return;
   }
   const qs = [];
@@ -366,10 +434,77 @@ function entryCategory(hit) {
   if (typeof hit === 'object') return normalizeCat(hit.category);
   return 'Other';
 }
+function entrySubcategory(hit) {
+  if (!hit) return '';
+  if (Array.isArray(hit)) return String(hit[2] || '').trim();
+  if (typeof hit === 'object') return String(hit.subcategory || hit.subCategory || '').trim();
+  return '';
+}
 function itemMeta(id) {
   const hit = itemMap[id];
-  if (hit) return { id, label: entryLabel(hit) || friendlyFromId(id), category: entryCategory(hit) };
-  return { id, label: friendlyFromId(id), category: 'Other' };
+  if (hit) {
+    return {
+      id,
+      label: entryLabel(hit) || friendlyFromId(id),
+      category: entryCategory(hit),
+      subcategory: entrySubcategory(hit)
+    };
+  }
+  return { id, label: friendlyFromId(id), category: 'Other', subcategory: '' };
+}
+
+function loadRecentSpawns() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+    if (!Array.isArray(raw)) return [];
+    return raw.filter(r => r && typeof r.id === 'string').slice(0, RECENT_MAX);
+  } catch {
+    return [];
+  }
+}
+recentSpawns = loadRecentSpawns();
+function saveRecentSpawns() {
+  localStorage.setItem(RECENT_KEY, JSON.stringify(recentSpawns.slice(0, RECENT_MAX)));
+}
+function pushRecentSpawn(item) {
+  if (!item || !item.id) return;
+  recentSpawns = [
+    { id: item.id, label: item.label || friendlyFromId(item.id) },
+    ...recentSpawns.filter(r => r.id !== item.id)
+  ].slice(0, RECENT_MAX);
+  saveRecentSpawns();
+  renderRecents();
+}
+function renderRecents() {
+  const root = $('itemRecents');
+  const grid = $('itemRecentsGrid');
+  if (!root || !grid) return;
+  if (!recentSpawns.length) {
+    root.classList.add('hidden');
+    grid.innerHTML = '';
+    return;
+  }
+  root.classList.remove('hidden');
+  grid.innerHTML = '';
+  for (const r of recentSpawns) {
+    const meta = (availableItems.has(r.id) || itemMap[r.id]) ? itemMeta(r.id) : {
+      id: r.id,
+      label: r.label || friendlyFromId(r.id),
+      category: 'Recent',
+      subcategory: ''
+    };
+    const detail = meta.subcategory ? (meta.category + ' · ' + meta.subcategory) : meta.category;
+    const btn = makeTile(meta.label, detail, !!(selectedItem && selectedItem.id === meta.id), meta.id);
+    btn.onclick = () => {
+      selectedItem = meta;
+      selectedSummon = null;
+      updateActionBar();
+      renderItemGrid();
+      renderSummonGrid();
+      renderRecents();
+    };
+    grid.appendChild(btn);
+  }
 }
 
 function classifySummon(id) {
@@ -432,24 +567,43 @@ function renderToggles(settings) {
   }
 }
 
-function renderSubtabs(root, order, present, active, onPick) {
-  root.innerHTML = '';
-  for (const cat of order) {
-    if (!present.has(cat)) continue;
-    const btn = document.createElement('button');
-    btn.className = 'subtab' + (cat === active ? ' active' : '');
-    btn.textContent = cat;
-    btn.onclick = () => onPick(cat);
-    root.appendChild(btn);
+function groupByCategory(list, order) {
+  const groups = new Map();
+  for (const cat of order) groups.set(cat, []);
+  for (const it of list) {
+    const cat = order.includes(it.category) ? it.category : 'Other';
+    if (!groups.has(cat)) groups.set(cat, []);
+    groups.get(cat).push(it);
   }
+  return order.filter(cat => (groups.get(cat) || []).length).map(cat => ({
+    category: cat,
+    items: groups.get(cat),
+    subs: groupBySubcategory(groups.get(cat), cat)
+  }));
 }
 
-function visibleItems() {
+function groupBySubcategory(items, parentCat) {
+  const order = ITEM_SUBCAT_ORDER[parentCat] || [];
+  if (!items || !items.length) return [];
+  const hasAny = items.some(it => it.subcategory);
+  if (!hasAny) return [];
+  const map = new Map();
+  for (const sub of order) map.set(sub, []);
+  for (const it of items) {
+    const sub = it.subcategory || 'Other';
+    if (!map.has(sub)) map.set(sub, []);
+    map.get(sub).push(it);
+  }
+  const keys = [...order.filter(s => (map.get(s) || []).length), ...[...map.keys()].filter(s => !order.includes(s) && (map.get(s) || []).length)];
+  return keys.map(sub => ({ subcategory: sub, items: map.get(sub) }));
+}
+
+function allItems() {
   const q = $('itemSearch').value.trim().toLowerCase();
   const list = [];
   for (const id of availableItems) {
+    if (HIDDEN_ITEMS.has(id)) continue;
     const meta = itemMeta(id);
-    if (meta.category !== itemCat) continue;
     if (q && !(meta.label.toLowerCase().includes(q) || id.toLowerCase().includes(q))) continue;
     list.push(meta);
   }
@@ -457,7 +611,7 @@ function visibleItems() {
   return list;
 }
 
-function visibleSummons() {
+function allSummons() {
   const q = $('summonSearch').value.trim().toLowerCase();
   const map = new Map();
   for (const def of summonDefs) {
@@ -469,7 +623,6 @@ function visibleSummons() {
     if (def) map.set(id, def);
   }
   const list = [...map.values()].filter(s => {
-    if (s.category !== summonCat) return false;
     if (q && !(s.label.toLowerCase().includes(q) || s.id.toLowerCase().includes(q))) return false;
     return true;
   });
@@ -477,56 +630,152 @@ function visibleSummons() {
   return list;
 }
 
-function renderItemGrid() {
-  const present = new Set();
-  for (const id of availableItems) present.add(itemMeta(id).category);
-  if (!present.has(itemCat)) itemCat = ITEM_CAT_ORDER.find(c => present.has(c)) || 'Other';
-  renderSubtabs($('itemCats'), ITEM_CAT_ORDER, present, itemCat, (cat) => { itemCat = cat; renderItemGrid(); });
+function renderItemGridInto(container, items, selectedId, onPick) {
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  for (const it of items) {
+    const meta = it.subcategory ? (it.category + ' · ' + it.subcategory) : it.category;
+    const btn = makeTile(it.label, meta, selectedId === it.id, it.id);
+    btn.onclick = () => onPick(it);
+    grid.appendChild(btn);
+  }
+  container.appendChild(grid);
+}
 
-  const grid = $('itemGrid'); grid.innerHTML = '';
-  const list = visibleItems();
+function renderCategorySections(root, groups, expanded, subExpanded, searching, selectedId, onToggle, onToggleSub, onPick) {
+  root.innerHTML = '';
+  for (const group of groups) {
+    const open = searching || expanded.has(group.category);
+    const section = document.createElement('div');
+    section.className = 'cat' + (open ? ' open' : '');
+
+    const header = document.createElement('button');
+    header.type = 'button';
+    header.className = 'cat-header';
+    header.innerHTML = '<span class="cat-title"><span class="chev">▸</span><span></span></span><span class="cat-count"></span>';
+    header.querySelector('.cat-title span:last-child').textContent = group.category;
+    header.querySelector('.cat-count').textContent = String(group.items.length);
+    header.onclick = () => onToggle(group.category);
+
+    const body = document.createElement('div');
+    body.className = 'cat-body';
+    if (open) {
+      const subs = group.subs || [];
+      if (subs.length) {
+        for (const sub of subs) {
+          const subKey = group.category + '::' + sub.subcategory;
+          const subOpen = searching || subExpanded.has(subKey);
+          const subSection = document.createElement('div');
+          subSection.className = 'cat sub' + (subOpen ? ' open' : '');
+
+          const subHeader = document.createElement('button');
+          subHeader.type = 'button';
+          subHeader.className = 'cat-header';
+          subHeader.innerHTML = '<span class="cat-title"><span class="chev">▸</span><span></span></span><span class="cat-count"></span>';
+          subHeader.querySelector('.cat-title span:last-child').textContent = sub.subcategory;
+          subHeader.querySelector('.cat-count').textContent = String(sub.items.length);
+          subHeader.onclick = (e) => { e.stopPropagation(); onToggleSub(subKey); };
+
+          const subBody = document.createElement('div');
+          subBody.className = 'cat-body';
+          if (subOpen) renderItemGridInto(subBody, sub.items, selectedId, onPick);
+
+          subSection.append(subHeader, subBody);
+          body.appendChild(subSection);
+        }
+      } else {
+        renderItemGridInto(body, group.items, selectedId, onPick);
+      }
+    }
+
+    section.append(header, body);
+    root.appendChild(section);
+  }
+}
+
+function renderItemGrid() {
+  const q = $('itemSearch').value.trim();
+  const list = allItems();
+  const groups = groupByCategory(list, ITEM_CAT_ORDER);
+  if (!itemExpandInit && groups.length) {
+    itemExpanded = new Set([groups[0].category]);
+    // Open first subcategory of the first parent when present.
+    if (groups[0].subs && groups[0].subs.length) {
+      itemSubExpanded = new Set([groups[0].category + '::' + groups[0].subs[0].subcategory]);
+    }
+    itemExpandInit = true;
+  }
   $('itemEmpty').classList.toggle('hidden', list.length > 0);
-  for (const it of list) {
-    const btn = makeTile(it.label, it.category, selectedItem && selectedItem.id === it.id, it.id);
-    btn.onclick = () => {
+  renderCategorySections(
+    $('itemSections'),
+    groups,
+    itemExpanded,
+    itemSubExpanded,
+    !!q,
+    selectedItem && selectedItem.id,
+    (cat) => {
+      if (itemExpanded.has(cat)) {
+        itemExpanded.clear();
+      } else {
+        itemExpanded = new Set([cat]);
+        // Drop open subs from other parents; keep any for this category.
+        itemSubExpanded = new Set([...itemSubExpanded].filter(k => k.startsWith(cat + '::')));
+      }
+      renderItemGrid();
+    },
+    (subKey) => {
+      if (itemSubExpanded.has(subKey)) {
+        itemSubExpanded.delete(subKey);
+      } else {
+        const parent = subKey.split('::')[0];
+        itemSubExpanded = new Set(
+          [...itemSubExpanded].filter(k => !k.startsWith(parent + '::')).concat(subKey)
+        );
+      }
+      renderItemGrid();
+    },
+    (it) => {
       selectedItem = it;
       selectedSummon = null;
       updateActionBar();
       renderItemGrid();
       renderSummonGrid();
-    };
-    grid.appendChild(btn);
-  }
+      renderRecents();
+    }
+  );
+  renderRecents();
 }
 
 function renderSummonGrid() {
-  const all = [];
-  const present = new Set();
-  const map = new Map();
-  for (const def of summonDefs) if (availableClasses.has(def.id)) map.set(def.id, def);
-  for (const id of availableClasses) {
-    if (map.has(id)) continue;
-    const def = classifySummon(id);
-    if (def) map.set(id, def);
+  const q = $('summonSearch').value.trim();
+  const list = allSummons();
+  const groups = groupByCategory(list, SUMMON_CAT_ORDER);
+  if (!summonExpandInit && groups.length) {
+    summonExpanded = new Set([groups[0].category]);
+    summonExpandInit = true;
   }
-  for (const s of map.values()) { all.push(s); present.add(s.category); }
-  if (!present.has(summonCat)) summonCat = SUMMON_CAT_ORDER.find(c => present.has(c)) || 'Creatures';
-  renderSubtabs($('summonCats'), SUMMON_CAT_ORDER, present, summonCat, (cat) => { summonCat = cat; renderSummonGrid(); });
-
-  const grid = $('summonGrid'); grid.innerHTML = '';
-  const list = visibleSummons();
   $('summonEmpty').classList.toggle('hidden', list.length > 0);
-  for (const it of list) {
-    const btn = makeTile(it.label, it.category, selectedSummon && selectedSummon.id === it.id, it.id);
-    btn.onclick = () => {
+  renderCategorySections(
+    $('summonSections'),
+    groups,
+    summonExpanded,
+    new Set(),
+    !!q,
+    selectedSummon && selectedSummon.id,
+    (cat) => {
+      if (summonExpanded.has(cat)) summonExpanded.clear();
+      else summonExpanded = new Set([cat]);
+      renderSummonGrid();
+    },
+    () => {},
+    (it) => {
       selectedSummon = it;
       selectedItem = null;
       updateActionBar();
       renderSummonGrid();
       renderItemGrid();
-    };
-    grid.appendChild(btn);
-  }
+    }
+  );
 }
 
 function updateActionBar() {
@@ -549,6 +798,18 @@ function setTab(tab) {
   if (tab === 'summon') { selectedItem = null; }
   if (tab === 'items') { selectedSummon = null; }
   updateActionBar();
+  // Re-pull settings when opening the tab so Windows GUI / console changes show without a toggle tap.
+  if (tab === 'settings') refreshSettings();
+}
+
+async function refreshSettings() {
+  try {
+    const status = await api('/api/status');
+    renderBadges(status);
+    renderToggles(status.settings || {});
+  } catch (e) {
+    setStatus(e.message, false);
+  }
 }
 
 
@@ -595,6 +856,8 @@ async function mockApi(path, opts={}) {
 async function refreshAll() {
   setStatus('Loading...');
   if (offlineMode) inventoryCache = null; // reload snapshot after edits
+  // Always load local Metaforge-curated names/icons so live DLL catalog can be overlaid.
+  try { await loadInventory(); } catch {}
   const [status, players, items, classes, cheats, catalog] = await Promise.all([
     api('/api/status'),
     api('/api/players'),
@@ -603,17 +866,20 @@ async function refreshAll() {
     api('/api/cheats'),
     api('/api/catalog'),
   ]);
-  itemMap = catalog.items || {};
+  itemMap = Object.assign({}, catalog.items || {});
   summonDefs = catalog.summons || [];
-  // If live catalog came back empty/broken, use the local snapshot so categories still work.
-  if (!itemMap || !Object.keys(itemMap).length) {
+  // Overlay curated snapshot labels (Metaforge <h2> names) onto whatever the DLL returned.
+  if (inventoryCache && inventoryCache.items) {
+    Object.assign(itemMap, inventoryCache.items);
+    if (!summonDefs.length) summonDefs = inventoryCache.summons || [];
+  } else if (!Object.keys(itemMap).length) {
     try {
       const inv = await loadInventory();
       itemMap = inv.items || {};
       if (!summonDefs.length) summonDefs = inv.summons || [];
     } catch {}
   }
-  availableItems = new Set(items.items || []);
+  availableItems = new Set((items.items || []).filter(id => !HIDDEN_ITEMS.has(id)));
   availableClasses = new Set(classes.classes || []);
 
   renderBadges(status);
@@ -663,12 +929,33 @@ $('actionBtn').onclick = async () => {
       count: parseInt($('count').value, 10) || 1
     };
     await api('/api/spawn', { method:'POST', body: JSON.stringify(body) });
+    pushRecentSpawn(selectedItem);
     setStatus('Spawned ' + body.count + 'x ' + selectedItem.label, true);
   } catch (e) { setStatus(e.message, false); }
 };
+function isConfigured() {
+  return offlineMode || !!token;
+}
+function showConnectionPanel(forceOpen) {
+  const open = !!forceOpen || !isConfigured();
+  $('authBox').classList.toggle('hidden', !open);
+  $('connBtn').classList.toggle('hidden', open);
+  $('connBtn').textContent = offlineMode ? 'Offline' : 'Connection';
+}
+function hideConnectionPanelIfConnected() {
+  if (!isConfigured()) {
+    showConnectionPanel(true);
+    return;
+  }
+  $('authBox').classList.add('hidden');
+  $('connBtn').classList.remove('hidden');
+  $('connBtn').textContent = offlineMode ? 'Offline' : 'Connection';
+}
+
 $('apiInput').value = apiBase;
 $('offlineToggle').checked = offlineMode;
 $('tokenInput').value = token;
+$('connBtn').onclick = () => showConnectionPanel(true);
 $('saveToken').onclick = () => {
   token = $('tokenInput').value.trim();
   apiBase = $('apiInput').value.trim().replace(/\/$/, '');
@@ -681,7 +968,9 @@ $('saveToken').onclick = () => {
   if (apiBase) url.searchParams.set('api', apiBase); else url.searchParams.delete('api');
   if (offlineMode) url.searchParams.set('offline', '1'); else url.searchParams.delete('offline');
   history.replaceState(null, '', url.toString());
-  refreshAll().catch(e => setStatus(e.message, false));
+  refreshAll()
+    .then(() => hideConnectionPanelIfConnected())
+    .catch(e => { showConnectionPanel(true); setStatus(e.message, false); });
 };
 $('refreshBtn').onclick = () => refreshAll().catch(e => setStatus(e.message, false));
 $('buildAllBtn').onclick = async () => {
@@ -691,11 +980,13 @@ $('buildAllBtn').onclick = async () => {
   } catch (e) { setStatus(e.message, false); }
 };
 
-$('authBox').classList.remove('hidden');
 if ($('apiInput')) $('apiInput').value = apiBase;
 if ($('offlineToggle')) $('offlineToggle').checked = offlineMode;
 if ($('tokenInput')) $('tokenInput').value = token;
-refreshAll().catch(e => { $('authBox').classList.remove('hidden'); setStatus(e.message, false); });
+showConnectionPanel(!isConfigured());
+refreshAll()
+  .then(() => hideConnectionPanelIfConnected())
+  .catch(e => { showConnectionPanel(true); setStatus(e.message, false); });
 </script>
 </body>
 </html>
