@@ -6,12 +6,13 @@
 
 namespace HttpRemote {
     // Starts a background HTTP server for phone/LAN remote control.
-    // Serves editable UI files from tools/remote-web (or [HttpRemote] UiRoot=)
+    // Serves editable UI files from remote-web/ next to the DLL
+    // (repo layout: tools/remote-web). Optional override: [HttpRemote] UiRoot=
     // alongside /api/* so http://HOST:PORT/?t=TOKEN works without serve.ps1.
     // Default: enabled on port 8765. Override via G2MinimalConfig.ini:
     //   [HttpRemote] Enabled=0|1
     //   [HttpRemote] Port=8765
-    //   [HttpRemote] UiRoot=C:\path\to\tools\remote-web
+    //   [HttpRemote] UiRoot=   (optional; leave empty for auto-discover)
     bool Initialize(void);
 
     void Stop(void);

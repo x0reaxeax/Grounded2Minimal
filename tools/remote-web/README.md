@@ -1,28 +1,44 @@
 # Grounded 2 Remote Web UI
 
-Editable UI for the injected DLL HTTP API. The DLL serves this folder live from disk when it can find it, so the console URL works directly.
+Editable UI for the injected DLL HTTP API. Icons are local under `icons/` (no wiki/Metaforge fetches at runtime).
 
-## Live (game + injected DLL) — recommended
+## Packaged layout (users)
 
-1. Inject the DLL.
-2. Open the console URL as printed:
+Release zips ship the UI next to the DLL. The DLL auto-discovers this path — **no `UiRoot` ini setting required**:
+
+```
+Grounded2Minimal.dll
+remote-web/
+  index.html
+  data/
+  icons/
+```
+
+Open the console URL after inject:
 
 `http://192.168.x.x:8765/?t=TOKEN`
 
-Same origin: UI + `/api/*` on one port. Edit files here, hard-refresh the browser — **no reinject**.
+## Repo / development layout
 
-If the console still shows the “API only” info page, set an absolute path in `G2MinimalConfig.ini`:
+While developing from this repo, the DLL also walks upward looking for:
+
+`tools/remote-web/index.html`
+
+Optional override (rarely needed):
 
 ```ini
 [HttpRemote]
 Enabled=1
 Port=8765
-UiRoot=C:\Users\you\Documents\Github\Grounded2Minimal\tools\remote-web
+UiRoot=
 ```
 
-`UiRoot` must contain `index.html`. Leave empty to auto-discover `tools/remote-web` by walking up from the DLL / process directory.
+## Offline preview (no game)
 
-## Offline (no game)
+```bash
+cd tools/remote-web
+python3 -m http.server 5500
+```
 
 ```powershell
 cd tools/remote-web
@@ -31,25 +47,15 @@ cd tools/remote-web
 
 Open `http://localhost:5500/?offline=1`
 
-Uses `data/inventory.json` (item names, classes, summons, cheats, icon map).
-
 ## Split UI server (optional)
-
-Still supported if you prefer editing against `serve.ps1` while the game is running:
 
 `http://localhost:5500/?api=http://192.168.x.x:8765&t=TOKEN`
 
-## Inventory snapshot
+## Files
 
-| File | Purpose |
+| Path | Purpose |
 |------|---------|
-| `data/inventory.json` | Full offline API snapshot + icon map |
-| `data/items.csv` | ClassName / Label / Category / HasIcon (easy to edit names) |
-| `data/item-ids.json` | Raw `Table_AllItems` IDs from last game dump |
-| `data/classes.json` | Summonable class IDs from last dump |
-
-## DLL role
-
-- `/` and static paths → files under `UiRoot` / `tools/remote-web` (read on each request)
-- `/api/*` → live game control (token required)
-- UI changes do **not** require a DLL rebuild; API/behavior changes do
+| `index.html` | UI |
+| `data/inventory.json` | Offline catalog + local icon map |
+| `data/items.csv` | Editable ClassName / Label / Category |
+| `icons/` | Local tile icons (≤1MB each) |

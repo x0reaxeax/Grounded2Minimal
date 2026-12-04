@@ -1,9 +1,0 @@
-RecipeFistsNorthern
-RecipePonicPatch
-RecipeSpicyKatana
-RecipeStatueAphid
-RecipeStatueCockroachQueen
-RecipeStatueKoi
-RecipeStatueLizard
-RecipeStatueWeevil
-RecipeTerrarium

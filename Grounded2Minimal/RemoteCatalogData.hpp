@@ -1,7 +1,7 @@
 #pragma once
 // Auto-generated friendly catalogs for HttpRemote UI. Do not edit by hand.
 // Source: tools/remote-web/data/inventory.json
-// Regen: tools/remote-web/data/_gen-remote-catalog-hpp.ps1
+// Regen script archived under Documents/Development/Grounded2Minimal-remote-web-scrapers/data/
 
 namespace RemoteCatalogData {
 constexpr const char* kItemMapJson =

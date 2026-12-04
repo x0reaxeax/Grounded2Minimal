@@ -793,11 +793,22 @@ namespace HttpRemote {
             if (szStartDir.empty()) {
                 return {};
             }
+            // Prefer packaged layout next to the DLL:
+            //   Grounded2Minimal.dll
+            //   remote-web\index.html
+            // Also accept the repo layout while developing:
+            //   <repo>\tools\remote-web\index.html
+            const char* kRelativeCandidates[] = {
+                "remote-web",
+                "tools\\remote-web",
+            };
             std::string szCur = NormalizeFsPath(szStartDir);
             for (int i = 0; i < 8 && !szCur.empty(); ++i) {
-                const std::string szCandidate = JoinFsPath(szCur, "tools\\remote-web");
-                if (UiRootLooksValid(szCandidate)) {
-                    return szCandidate;
+                for (const char* szRel : kRelativeCandidates) {
+                    const std::string szCandidate = JoinFsPath(szCur, szRel);
+                    if (UiRootLooksValid(szCandidate)) {
+                        return szCandidate;
+                    }
                 }
                 size_t slash = szCur.find_last_of("\\/");
                 if (slash == std::string::npos) {
@@ -1735,8 +1746,8 @@ namespace HttpRemote {
         } else {
             LogError(
                 "HttpRemote",
-                "UI folder not found. Set [HttpRemote] UiRoot= to your tools/remote-web path "
-                "(must contain index.html). Falling back to API info page."
+                "UI folder not found. Expected remote-web\\index.html next to Grounded2Minimal.dll "
+                "(or <repo>\\tools\\remote-web while developing). Falling back to API info page."
             );
         }
 
