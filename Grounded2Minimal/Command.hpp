@@ -99,6 +99,8 @@ namespace Command {
     }
 
     void WaitForCommandBufferReady(void);
+    // Returns false if the command was not consumed within the timeout.
+    bool WaitForCommandBufferReady(uint32_t uTimeoutMs);
     void ProcessCommands(void);
 }
 

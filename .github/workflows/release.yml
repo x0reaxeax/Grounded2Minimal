@@ -130,6 +130,23 @@ jobs:
           Copy-Item $dllPath (Join-Path $packageRoot "Grounded2Minimal.dll") -Force
           Copy-Item $readmeSource (Join-Path $packageRoot $readmeName) -Force
 
+          # Ship Web UI next to the DLL at the fixed relative path the DLL auto-discovers.
+          $uiSource = Join-Path $pwd "tools/remote-web"
+          $uiDest = Join-Path $packageRoot "remote-web"
+          if (-not (Test-Path (Join-Path $uiSource "index.html"))) {
+            throw "Missing Web UI source: $uiSource/index.html"
+          }
+          New-Item -ItemType Directory -Force -Path $uiDest | Out-Null
+          Copy-Item (Join-Path $uiSource "index.html") (Join-Path $uiDest "index.html") -Force
+          if (Test-Path (Join-Path $uiSource "serve.ps1")) {
+            Copy-Item (Join-Path $uiSource "serve.ps1") (Join-Path $uiDest "serve.ps1") -Force
+          }
+          if (Test-Path (Join-Path $uiSource "README.md")) {
+            Copy-Item (Join-Path $uiSource "README.md") (Join-Path $uiDest "README.md") -Force
+          }
+          Copy-Item (Join-Path $uiSource "data") (Join-Path $uiDest "data") -Recurse -Force
+          Copy-Item (Join-Path $uiSource "icons") (Join-Path $uiDest "icons") -Recurse -Force
+
           if (Test-Path $injectorPath) {
             Copy-Item $injectorPath (Join-Path $releaseRoot "${{ matrix.injector_name }}") -Force
           }

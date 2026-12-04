@@ -9,6 +9,7 @@
 #include "Command.hpp"
 #include "Logging.hpp"
 #include "WinGUI.hpp"
+#include "HttpRemote.hpp"
 
 #include <thread>
 
@@ -1001,6 +1002,11 @@ DWORD WINAPI ThreadEntry(
     }
     LogMessage("Init", "Grounded2Minimal: GUI thread launched successfully");
 
+    LogMessage("Init", "Starting HTTP remote (phone/LAN UI)...");
+    if (!HttpRemote::Initialize()) {
+        LogError("Init", "Failed to start HTTP remote UI (continuing without it)");
+    }
+
     LogMessage("Init", "Starting keybind thread...");
     // Keybinds initialization
     Interpreter::KeyBinds::Initialize();
@@ -1028,6 +1034,7 @@ DWORD WINAPI ThreadEntry(
     iRet = EXIT_SUCCESS;
 
     WinGUI::Stop();
+    HttpRemote::Stop();
     Interpreter::KeyBinds::Shutdown();
 
     /////// Cleanup ///////
