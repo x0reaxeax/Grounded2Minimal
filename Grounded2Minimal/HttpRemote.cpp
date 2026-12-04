@@ -29,6 +29,7 @@
 #include <climits>
 #include <cstdio>
 #include <cstring>
+#include <fstream>
 #include <mutex>
 #include <random>
 #include <sstream>
@@ -55,6 +56,8 @@ namespace HttpRemote {
         SOCKET g_ListenSocket = INVALID_SOCKET;
         uint16_t g_uPort = kDefaultPort;
         std::string g_szAccessToken;
+        // Absolute path to tools/remote-web (editable UI served live from disk).
+        std::string g_szUiRoot;
 
         std::mutex g_CacheMutex;
         std::vector<UnrealUtils::DataTableInfo> g_vDataTables;
@@ -732,8 +735,207 @@ namespace HttpRemote {
             return JsonOk(BuildStatusJson());
         }
 
-        const char* GetIndexHtml(void) {
-            return RemoteUiHtml::kIndexHtml;
+        std::string NormalizeFsPath(std::string sz) {
+            for (char& c : sz) {
+                if (c == '/') {
+                    c = '\\';
+                }
+            }
+            while (!sz.empty() && (sz.back() == '\\' || sz.back() == '/')) {
+                sz.pop_back();
+            }
+            return sz;
+        }
+
+        std::string JoinFsPath(const std::string& szA, const std::string& szB) {
+            if (szA.empty()) {
+                return NormalizeFsPath(szB);
+            }
+            if (szB.empty()) {
+                return NormalizeFsPath(szA);
+            }
+            return NormalizeFsPath(szA) + "\\" + NormalizeFsPath(szB);
+        }
+
+        bool UiRootLooksValid(const std::string& szRoot) {
+            if (szRoot.empty()) {
+                return false;
+            }
+            return CoreUtils::FileExists(JoinFsPath(szRoot, "index.html").c_str());
+        }
+
+        std::string GetOwnDllDirectory(void) {
+            HMODULE hMod = nullptr;
+            if (!GetModuleHandleExA(
+                GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                reinterpret_cast<LPCSTR>(&GetOwnDllDirectory),
+                &hMod
+            )) {
+                hMod = GetModuleHandleA("Grounded2Minimal.dll");
+            }
+            if (!hMod) {
+                return {};
+            }
+            char szPath[MAX_PATH] = {};
+            DWORD n = GetModuleFileNameA(hMod, szPath, MAX_PATH);
+            if (n == 0 || n >= MAX_PATH) {
+                return {};
+            }
+            std::string szFull(szPath, n);
+            size_t slash = szFull.find_last_of("\\/");
+            if (slash == std::string::npos) {
+                return {};
+            }
+            return szFull.substr(0, slash);
+        }
+
+        std::string FindUiRootNear(const std::string& szStartDir) {
+            if (szStartDir.empty()) {
+                return {};
+            }
+            std::string szCur = NormalizeFsPath(szStartDir);
+            for (int i = 0; i < 8 && !szCur.empty(); ++i) {
+                const std::string szCandidate = JoinFsPath(szCur, "tools\\remote-web");
+                if (UiRootLooksValid(szCandidate)) {
+                    return szCandidate;
+                }
+                size_t slash = szCur.find_last_of("\\/");
+                if (slash == std::string::npos) {
+                    break;
+                }
+                szCur = szCur.substr(0, slash);
+            }
+            return {};
+        }
+
+        std::string ResolveUiRoot(void) {
+            char szConfigured[MAX_PATH] = {};
+            GetPrivateProfileStringA(
+                "HttpRemote",
+                "UiRoot",
+                "",
+                szConfigured,
+                static_cast<DWORD>(sizeof(szConfigured)),
+                kConfigFile
+            );
+            std::string szCfg = NormalizeFsPath(szConfigured);
+            if (!szCfg.empty()) {
+                // Relative paths are against the process CWD (game dir / inject CWD).
+                if (szCfg.size() < 2 || szCfg[1] != ':') {
+                    std::string szCwd;
+                    if (CoreUtils::GetCurrentWorkingDirectory(szCwd)) {
+                        szCfg = JoinFsPath(szCwd, szCfg);
+                    }
+                }
+                if (UiRootLooksValid(szCfg)) {
+                    return szCfg;
+                }
+                LogError("HttpRemote", "Configured UiRoot is invalid (missing index.html): " + szCfg);
+            }
+
+            std::string szFound = FindUiRootNear(GetOwnDllDirectory());
+            if (!szFound.empty()) {
+                return szFound;
+            }
+
+            std::string szCwd;
+            if (CoreUtils::GetCurrentWorkingDirectory(szCwd)) {
+                szFound = FindUiRootNear(szCwd);
+                if (!szFound.empty()) {
+                    return szFound;
+                }
+            }
+            return {};
+        }
+
+        const char* GuessContentType(const std::string& szPath) {
+            auto endsWith = [&](const char* ext) {
+                const size_t n = std::strlen(ext);
+                return szPath.size() >= n &&
+                    IEquals(szPath.substr(szPath.size() - n), ext);
+            };
+            if (endsWith(".html") || endsWith(".htm")) return "text/html; charset=utf-8";
+            if (endsWith(".js")) return "application/javascript; charset=utf-8";
+            if (endsWith(".css")) return "text/css; charset=utf-8";
+            if (endsWith(".json")) return "application/json; charset=utf-8";
+            if (endsWith(".csv")) return "text/csv; charset=utf-8";
+            if (endsWith(".png")) return "image/png";
+            if (endsWith(".jpg") || endsWith(".jpeg")) return "image/jpeg";
+            if (endsWith(".webp")) return "image/webp";
+            if (endsWith(".svg")) return "image/svg+xml";
+            if (endsWith(".ico")) return "image/x-icon";
+            if (endsWith(".md")) return "text/markdown; charset=utf-8";
+            if (endsWith(".map")) return "application/json";
+            if (endsWith(".txt")) return "text/plain; charset=utf-8";
+            return "application/octet-stream";
+        }
+
+        bool ReadFileBinary(const std::string& szPath, std::string& szOut) {
+            std::ifstream file(szPath, std::ios::binary);
+            if (!file) {
+                return false;
+            }
+            file.seekg(0, std::ios::end);
+            const std::streamoff len = file.tellg();
+            if (len < 0) {
+                return false;
+            }
+            file.seekg(0, std::ios::beg);
+            szOut.assign(static_cast<size_t>(len), '\0');
+            if (len > 0) {
+                file.read(&szOut[0], static_cast<std::streamsize>(len));
+                if (!file) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // Serves editable UI files from g_szUiRoot. Returns empty string if not applicable.
+        std::string TryServeStaticUi(const std::string& szRoute) {
+            if (g_szUiRoot.empty()) {
+                return {};
+            }
+            if (szRoute.rfind("/api/", 0) == 0) {
+                return {};
+            }
+
+            std::string szRel = UrlDecode(szRoute);
+            if (szRel.empty() || szRel == "/") {
+                szRel = "/index.html";
+            }
+            if (!szRel.empty() && szRel.front() == '/') {
+                szRel.erase(szRel.begin());
+            }
+            // Path traversal guard.
+            if (szRel.find("..") != std::string::npos) {
+                return JsonError(400, "Invalid path");
+            }
+            for (char& c : szRel) {
+                if (c == '/') {
+                    c = '\\';
+                }
+            }
+
+            const std::string szFull = JoinFsPath(g_szUiRoot, szRel);
+            const std::string szRoot = NormalizeFsPath(g_szUiRoot);
+            const std::string szNormFull = NormalizeFsPath(szFull);
+            if (szNormFull != szRoot && szNormFull.rfind(szRoot + "\\", 0) != 0) {
+                return JsonError(400, "Invalid path");
+            }
+            if (!CoreUtils::FileExists(szFull.c_str())) {
+                return {};
+            }
+
+            std::string szBody;
+            if (!ReadFileBinary(szFull, szBody)) {
+                return JsonError(500, "Failed to read UI file");
+            }
+            return MakeHttpResponse(200, "OK", GuessContentType(szFull), szBody);
+        }
+
+        std::string GetFallbackIndexHtml(void) {
+            return MakeHttpResponse(200, "OK", "text/html; charset=utf-8", RemoteUiHtml::kIndexHtml);
         }
 
         std::string BuildCatalogJson(void) {
@@ -1280,9 +1482,22 @@ namespace HttpRemote {
 
             const std::string szRoute = StripQuery(szPath);
 
-            if (szMethod == "GET" && (szRoute == "/" || szRoute == "/index.html")) {
-                // Allow page load; API calls enforce token
-                return MakeHttpResponse(200, "OK", "text/html; charset=utf-8", GetIndexHtml());
+            // Static UI (tools/remote-web) — no token required; API routes enforce auth.
+            if (szMethod == "GET" || szMethod == "HEAD") {
+                std::string szStatic = TryServeStaticUi(szRoute);
+                if (!szStatic.empty()) {
+                    if (szMethod == "HEAD") {
+                        // Drop body for HEAD while keeping headers/length.
+                        size_t hdrEnd = szStatic.find("\r\n\r\n");
+                        if (hdrEnd != std::string::npos) {
+                            return szStatic.substr(0, hdrEnd + 4);
+                        }
+                    }
+                    return szStatic;
+                }
+                if (szMethod == "GET" && (szRoute == "/" || szRoute == "/index.html")) {
+                    return GetFallbackIndexHtml();
+                }
             }
 
             if (szRoute.rfind("/api/", 0) == 0 && !IsAuthorized(szPath, szHeaders)) {
@@ -1483,6 +1698,20 @@ namespace HttpRemote {
                     kConfigFile
                 );
             }
+
+            char szUiRootExisting[32] = {};
+            GetPrivateProfileStringA(
+                "HttpRemote",
+                "UiRoot",
+                "__MISSING__",
+                szUiRootExisting,
+                static_cast<DWORD>(sizeof(szUiRootExisting)),
+                kConfigFile
+            );
+            // Only seed the key when missing entirely.
+            if (std::strcmp(szUiRootExisting, "__MISSING__") == 0) {
+                WritePrivateProfileStringA("HttpRemote", "UiRoot", "", kConfigFile);
+            }
         }
     } // namespace
 
@@ -1500,6 +1729,16 @@ namespace HttpRemote {
         }
         g_uPort = uPort;
         g_szAccessToken = GenerateToken();
+        g_szUiRoot = ResolveUiRoot();
+        if (!g_szUiRoot.empty()) {
+            LogMessage("HttpRemote", "Serving Web UI from: " + g_szUiRoot);
+        } else {
+            LogError(
+                "HttpRemote",
+                "UI folder not found. Set [HttpRemote] UiRoot= to your tools/remote-web path "
+                "(must contain index.html). Falling back to API info page."
+            );
+        }
 
         WSADATA wsaData{};
         if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0) {

@@ -2,6 +2,7 @@
 #include <TlHelp32.h>
 
 #include <stdio.h>
+#include <string.h>
 
 #define TARGET_PLATFORM_STEAM 1
 #define TARGET_PLATFORM_XGP   2
@@ -21,17 +22,26 @@ int main(void) {
     HANDLE hProcess = NULL;
     HANDLE hThread = NULL;
 
-    // Get current directory
-    if (0 == GetCurrentDirectoryA(
-        sizeof(szCurrentDir),
-        szCurrentDir
+    // Resolve DLL next to this exe (not CWD — CWD often points at an old copy).
+    if (0 == GetModuleFileNameA(
+        NULL,
+        szCurrentDir,
+        sizeof(szCurrentDir)
     )) {
         fprintf(
             stderr,
-            "[-] GetCurrentDirectoryA() - E%lu\n",
+            "[-] GetModuleFileNameA() - E%lu\n",
             GetLastError()
         );
         goto _FINAL;
+    }
+    {
+        char* pszSlash = strrchr(szCurrentDir, '\\');
+        if (NULL == pszSlash) {
+            fprintf(stderr, "[-] Failed to resolve injector directory\n");
+            goto _FINAL;
+        }
+        *pszSlash = '\0';
     }
 
     snprintf(
@@ -40,6 +50,7 @@ int main(void) {
         "%s\\Grounded2Minimal.dll",
         szCurrentDir
     );
+    printf("[*] Injecting: %s\n", szTargetDllPath);
 
     HANDLE hFile = CreateFileA(
         szTargetDllPath,

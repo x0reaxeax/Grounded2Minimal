@@ -230,17 +230,24 @@ const params = new URLSearchParams(location.search);
 let token = params.get('t') || params.get('token') || localStorage.getItem('g2m_token') || '';
 if (token) localStorage.setItem('g2m_token', token);
 
-// Standalone mode: point at the injected DLL API, or run fully offline from data/inventory.json
-let apiBase = (params.get('api') || localStorage.getItem('g2m_api') || '').replace(/\/$/, '');
+// Standalone mode: point at the injected DLL API, or run fully offline from data/inventory.json.
+// Console URL http://HOST:8765/?t=TOKEN is same-origin live (DLL serves tools/remote-web).
+const hasTokenParam = params.has('t') || params.has('token');
+const hasApiParam = params.has('api');
+let apiBase = (params.get('api') || (!hasTokenParam ? localStorage.getItem('g2m_api') : '') || '').replace(/\/$/, '');
 if (apiBase) localStorage.setItem('g2m_api', apiBase);
-// Explicit ?offline=1 wins; explicit ?api= without offline forces live (clears sticky offline from serve.ps1).
+// Explicit ?offline=1 wins; ?api= / console ?t= without offline forces live (clears sticky offline).
 const offlineParam = params.get('offline');
 let offlineMode;
 if (offlineParam === '1' || offlineParam === 'true') {
   offlineMode = true;
-} else if (offlineParam === '0' || offlineParam === 'false' || params.has('api')) {
+} else if (offlineParam === '0' || offlineParam === 'false' || hasApiParam || (hasTokenParam && !hasApiParam)) {
   offlineMode = false;
   localStorage.setItem('g2m_offline', '0');
+  if (hasTokenParam && !hasApiParam) {
+    apiBase = '';
+    localStorage.removeItem('g2m_api');
+  }
 } else {
   offlineMode = localStorage.getItem('g2m_offline') === '1';
 }
@@ -271,18 +278,38 @@ function resolveIconUrl(id, label) {
 // Match Metaforge database browse hierarchy (spawnable item cats only).
 const ITEM_CAT_ORDER = ['Weapons','Ammo & Throwables','Armor','Trinkets','Consumables','Materials','Key Items','Other'];
 const ITEM_SUBCAT_ORDER = {
-  'Key Items': ['Bestiary','Audio Logs','Notes','Optical Disks','Recipes','Landmarks','Tools','SCA.B 2K','Quest Items'],
+  'Key Items': ['Bestiary','Audio Logs','Notes','Optical Disks','Recipes','Landmarks','Tools','SCA.B 2K','Quest Items','Other'],
   'Consumables': ['Meals','Smoothies','Food','Healing','Drinks'],
   'Ammo & Throwables': ['Arrows','Throwables','Bait','Splotches','Turret / Cannon Ammo','Light Sources','Other'],
   'Weapons': ['Melee','Ranged','Shields','Other'],
-  'Materials': ['Creature Parts','Natural Resources','Upgrades','Other'],
+  'Materials': ['Creature Parts','Natural Resources','Upgrades','World Spawns','Other'],
 };
 const SUMMON_CAT_ORDER = ['Creatures','Bosses','Fun','Other'];
 const HIDDEN_ITEMS = new Set([
   'FoundersPack_Skin_Rogue_Head', // Rogue Bandana - non-functional in spawn UI
+  'FoundersPack_Skin_Warrior_Head',
+  'FoundersPack_Skin_Warrior_Body',
+  'FoundersPack_Skin_Hunter_Head',
+  'FoundersPack_Skin_Hunter_Body',
+  'CerealCollab_Skin_FrootSoot_Head',
+  'CerealCollab_Skin_FrootSoot_Body',
+  'CerealCollab_Skin_FrostedTips_Head',
+  'CerealCollab_Skin_FrostedTips_Body',
+  'BossCentipedeChunk',
+  'BossCentipedeVenom',
+  'AntEvolution1',
+  'AntEvolution2',
+  'AntEvolution3',
+  'AntEvolution4',
+  'BlackAntEvolution1',
+  'BlackAntEvolution2',
+]);
+const SUMMON_HIDDEN = new Set([
+  'BP_Spider_BASE_C', // does not spawn correctly
 ]);
 const NOISE = /(GOAP|Component|Manager|Convo|Camera|Equippable|Anim|PostProcess|Widget|WBP_|Settings|Teleporter|Damage|Spline|Speaker|Blocker|Arena|Door|StandIn|Watch|Meat_Prop|Sticky|Silk|IK_|Nav|Buggy$|DeadBug|Part_|Leg_|Head_|Body_|Abdomen|Death|AI_|VFX_|UGC_|Trigger_|Hazard_|Loot)/i;
 const CREATURE_RE = /(Ant|Aphid|Bee|Bombardier|Butterfly|Caterpillar|Centipede|Cockroach|Firefly|Gnat|Grub|Ladybug|Larva|Mantis|Mite|Mosquito|Roach|Roly|RustBeetle|Scorpion|Snail|Spider|Stink|Termite|Tick|Wasp|WaterFlea|Weevil|Wolf|Wooly|ORC|Orc)/i;
+const iconUrlCache = new Map(); // id -> resolved URL (stops flicker on re-render)
 
 let itemMap = {};          // id -> [label, category, subcategory?]
 let summonDefs = [];       // curated
@@ -372,23 +399,26 @@ function attachWikiIcon(imgEl, fallbackEl, label, id) {
     fallbackEl.style.display = 'grid';
     fallbackEl.textContent = (label || '?').trim().charAt(0).toUpperCase() || '?';
   };
-  showFallback();
+  const applyUrl = (url) => {
+    if (!url) { showFallback(); return; }
+    if (id) iconUrlCache.set(id, url);
+    imgEl.onload = () => { fallbackEl.style.display = 'none'; imgEl.style.display = 'block'; };
+    imgEl.onerror = showFallback;
+    // If cached/decoded already, keep current paint until load fires (no blank flash).
+    if (imgEl.src !== url) imgEl.src = url;
+    else { fallbackEl.style.display = 'none'; imgEl.style.display = 'block'; }
+  };
+
+  const cached = id && iconUrlCache.get(id);
+  if (cached) { applyUrl(cached); return; }
+
   // Prefer curated Metaforge icon map from inventory.json (works offline and live).
   const mappedLocal = inventoryCache && inventoryCache.icons && inventoryCache.icons[id];
   const localUrl = resolveIconUrl(id, label);
-  if (mappedLocal && localUrl) {
-    imgEl.onload = () => { fallbackEl.style.display = 'none'; imgEl.style.display = 'block'; };
-    imgEl.onerror = showFallback;
-    imgEl.src = localUrl;
-    return;
-  }
-  if (offlineMode) {
-    if (!localUrl) return;
-    imgEl.onload = () => { fallbackEl.style.display = 'none'; imgEl.style.display = 'block'; };
-    imgEl.onerror = showFallback;
-    imgEl.src = localUrl;
-    return;
-  }
+  if (mappedLocal && localUrl) { applyUrl(localUrl); return; }
+  if (offlineMode) { applyUrl(localUrl); return; }
+
+  showFallback();
   const qs = [];
   if (id) qs.push('id=' + encodeURIComponent(id));
   if (label) qs.push('name=' + encodeURIComponent(label));
@@ -400,9 +430,7 @@ function attachWikiIcon(imgEl, fallbackEl, label, id) {
         if ((res.headers.get('X-G2M-Icon') || '') === 'missing') return;
         const blob = await res.blob();
         if (!blob || blob.size < 32) return;
-        imgEl.onload = () => { fallbackEl.style.display = 'none'; imgEl.style.display = 'block'; };
-        imgEl.onerror = showFallback;
-        imgEl.src = URL.createObjectURL(blob);
+        applyUrl(URL.createObjectURL(blob));
       })
       .catch(() => {})
       .finally(releaseIconSlot)
@@ -410,12 +438,21 @@ function attachWikiIcon(imgEl, fallbackEl, label, id) {
 }
 function makeTile(label, meta, selected, id) {
   const btn = document.createElement('button');
+  btn.type = 'button';
   btn.className = 'tile' + (selected ? ' selected' : '');
+  if (id) btn.dataset.id = id;
   btn.innerHTML = '<div class="icon-wrap"><img alt="" style="display:none"/><div class="icon-fallback"></div></div><div class="text"><div class="name"></div><div class="meta"></div></div>';
   btn.querySelector('.name').textContent = label;
   btn.querySelector('.meta').textContent = meta;
   attachWikiIcon(btn.querySelector('img'), btn.querySelector('.icon-fallback'), label, id);
   return btn;
+}
+function setSelectedTiles(root, selectedId) {
+  const el = typeof root === 'string' ? $(root) : root;
+  if (!el) return;
+  el.querySelectorAll('.tile[data-id]').forEach((btn) => {
+    btn.classList.toggle('selected', !!selectedId && btn.dataset.id === selectedId);
+  });
 }
 
 function normalizeCat(cat) {
@@ -449,6 +486,10 @@ function itemMeta(id) {
       category: entryCategory(hit),
       subcategory: entrySubcategory(hit)
     };
+  }
+  // Live game often exposes world-placed actors as World* item rows.
+  if (/^World/i.test(id)) {
+    return { id, label: friendlyFromId(id), category: 'Materials', subcategory: 'World Spawns' };
   }
   return { id, label: friendlyFromId(id), category: 'Other', subcategory: '' };
 }
@@ -499,15 +540,35 @@ function renderRecents() {
       selectedItem = meta;
       selectedSummon = null;
       updateActionBar();
-      renderItemGrid();
-      renderSummonGrid();
-      renderRecents();
+      setSelectedTiles('itemSections', meta.id);
+      setSelectedTiles('itemRecentsGrid', meta.id);
+      setSelectedTiles('summonSections', null);
     };
     grid.appendChild(btn);
   }
 }
 
 function classifySummon(id) {
+  if (SUMMON_HIDDEN.has(id)) return null;
+  // Anim/saddle blueprints and broken base spider crash or do nothing.
+  if (/ABP_.*Saddle|ABP_SpiderSaddle/i.test(id)) return null;
+  if (/BP_Spider_BASE/i.test(id)) return null;
+  // Live class names that friendly-format as "Spider 4 Buggy" / "Spider Web Buggy".
+  if (/Spider4Buggy|Spider_4_?Buggy/i.test(id)) {
+    return { id, label: 'O.R.C. Broodmother', category: 'Bosses' };
+  }
+  if (/SpiderWebBuggy/i.test(id)) {
+    return { id, label: 'Orb Weaver (Aggressive)', category: 'Creatures' };
+  }
+  if (/SubjectV_Garden/i.test(id)) {
+    return { id, label: 'Subject V (T-Pose)', category: 'Bosses' };
+  }
+  if (/SubjectV/i.test(id)) {
+    return { id, label: 'The Masked Stranger', category: 'Bosses' };
+  }
+  if (/Termite_Nymph/i.test(id) && !/CentipedeMob/i.test(id)) {
+    return { id, label: 'Termite Larva', category: 'Creatures' };
+  }
   const curated = summonDefs.find(s => s.id === id);
   if (curated) return curated;
   if (NOISE.test(id)) return null;
@@ -738,9 +799,10 @@ function renderItemGrid() {
       selectedItem = it;
       selectedSummon = null;
       updateActionBar();
-      renderItemGrid();
-      renderSummonGrid();
-      renderRecents();
+      // Update selection styling only — full re-render was blanking every icon.
+      setSelectedTiles('itemSections', it.id);
+      setSelectedTiles('itemRecentsGrid', it.id);
+      setSelectedTiles('summonSections', null);
     }
   );
   renderRecents();
@@ -772,8 +834,9 @@ function renderSummonGrid() {
       selectedSummon = it;
       selectedItem = null;
       updateActionBar();
-      renderSummonGrid();
-      renderItemGrid();
+      setSelectedTiles('summonSections', it.id);
+      setSelectedTiles('itemSections', null);
+      setSelectedTiles('itemRecentsGrid', null);
     }
   );
 }

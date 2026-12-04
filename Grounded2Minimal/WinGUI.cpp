@@ -259,6 +259,34 @@ namespace WinGUI {
     static bool g_bConsoleVisible = true;
 
     static HWND g_hMainWnd = nullptr;
+    static constexpr const wchar_t* kGuiClassName = L"GroundedInternalGUI";
+    static HINSTANCE g_hGuiInstance = nullptr;
+    static std::thread g_GuiThread;
+    static DWORD g_dwGuiThreadId = 0;
+    static HBRUSH g_hBackgroundBrush = nullptr;
+
+    static HINSTANCE ResolveGuiInstance(void) {
+        HMODULE hMod = nullptr;
+        if (GetModuleHandleExA(
+            GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+            reinterpret_cast<LPCSTR>(&ResolveGuiInstance),
+            &hMod
+        ) && hMod != nullptr) {
+            return reinterpret_cast<HINSTANCE>(hMod);
+        }
+        // Fallback: named DLL (XGP/Steam builds share this module name).
+        hMod = GetModuleHandleA("Grounded2Minimal.dll");
+        return hMod != nullptr ? reinterpret_cast<HINSTANCE>(hMod) : GetModuleHandleW(nullptr);
+    }
+
+    static void UnregisterGuiClass(void) {
+        if (g_hGuiInstance != nullptr) {
+            UnregisterClassW(kGuiClassName, g_hGuiInstance);
+        }
+        // Older builds registered under the game EXE; clear that leftover too.
+        UnregisterClassW(kGuiClassName, GetModuleHandleW(nullptr));
+    }
+
     static HWND g_hListPlayers = nullptr;
     static HWND g_hListDataTables = nullptr;
     static HWND g_hListItemNames = nullptr;
@@ -391,24 +419,43 @@ namespace WinGUI {
 
     // TODO: make foking defines for location and size
     static void LaunchGUIThread(void) {
-        std::thread([]() {
+        if (g_GuiThread.joinable()) {
+            LogError("WinGUI", "GUI thread still running; refusing to launch a second instance");
+            return;
+        }
+
+        g_hGuiInstance = ResolveGuiInstance();
+        g_GuiThread = std::thread([]() {
+            g_dwGuiThreadId = GetCurrentThreadId();
+
             // Initialize common controls
             INITCOMMONCONTROLSEX icexControls = {
                 sizeof(icexControls), ICC_LISTVIEW_CLASSES
             };
             InitCommonControlsEx(&icexControls);
 
-            // Register window class
+            // Drop any class left behind by a previous inject (stale WndProc = crash).
+            UnregisterGuiClass();
+
+            // Register window class against THIS DLL so UnregisterClass works on unload.
             WNDCLASSEX wcWindowClass = {
                 sizeof(wcWindowClass)
             };
             wcWindowClass.style = CS_HREDRAW | CS_VREDRAW;
             wcWindowClass.lpfnWndProc = WndProc;
-            wcWindowClass.hInstance = GetModuleHandle(NULL);
-            wcWindowClass.lpszClassName = L"GroundedInternalGUI";
-            wcWindowClass.hbrBackground = CreateSolidBrush(RGB(45, 45, 48)); // no flashbangs
+            wcWindowClass.hInstance = g_hGuiInstance;
+            wcWindowClass.lpszClassName = kGuiClassName;
+            g_hBackgroundBrush = CreateSolidBrush(RGB(45, 45, 48)); // no flashbangs
+            wcWindowClass.hbrBackground = g_hBackgroundBrush;
 
-            RegisterClassEx(&wcWindowClass);
+            if (0 == RegisterClassEx(&wcWindowClass)) {
+                LogError(
+                    "WinGUI",
+                    "RegisterClassEx failed (err=" + std::to_string(GetLastError()) + ")"
+                );
+                g_dwGuiThreadId = 0;
+                return;
+            }
 
             ///////////////////////////////////////////////////////
             /// Create main window
@@ -429,8 +476,12 @@ namespace WinGUI {
 
             if (nullptr == g_hMainWnd) {
                 LogError("WinGUI", "Failed to create main window");
+                UnregisterGuiClass();
+                g_dwGuiThreadId = 0;
                 return;
             }
+
+            const HWND hMainWnd = g_hMainWnd;
 
             ///////////////////////////////////////////////////////
             /// Create CheatManager buttons
@@ -853,7 +904,7 @@ namespace WinGUI {
             UpdateWindow(g_hMainWnd);
 
             // Set up timer for periodic player list updates (every 5 seconds)
-            SetTimer(g_hMainWnd, IDC_TIMER_PLAYER_UPDATE, 5000, NULL);
+            SetTimer(hMainWnd, IDC_TIMER_PLAYER_UPDATE, 5000, NULL);
 
             g_bGuiInitialized = true; // Set this BEFORE the message loop
 
@@ -864,9 +915,22 @@ namespace WinGUI {
                 DispatchMessage(&msgMessage);
             }
 
-            // Clean up timer when message loop exits
-            KillTimer(g_hMainWnd, IDC_TIMER_PLAYER_UPDATE);
-        }).detach();
+            // Message loop exited (WM_QUIT). Window should already be destroyed.
+            if (IsWindow(hMainWnd)) {
+                KillTimer(hMainWnd, IDC_TIMER_PLAYER_UPDATE);
+                DestroyWindow(hMainWnd);
+            }
+            if (g_hMainWnd == hMainWnd) {
+                g_hMainWnd = nullptr;
+            }
+            UnregisterGuiClass();
+            if (g_hBackgroundBrush != nullptr) {
+                DeleteObject(g_hBackgroundBrush);
+                g_hBackgroundBrush = nullptr;
+            }
+            g_bGuiInitialized = false;
+            g_dwGuiThreadId = 0;
+        });
     }
 
     // Helper function to get item count from edit control
@@ -1678,8 +1742,17 @@ namespace WinGUI {
                 return (LRESULT) GetStockObject(NULL_BRUSH);
             }
 
+            case WM_CLOSE: {
+                // Must DestroyWindow on the GUI thread (not from Stop()).
+                DestroyWindow(hWnd);
+                return 0;
+            }
+
             case WM_DESTROY: {
                 KillTimer(hWnd, IDC_TIMER_PLAYER_UPDATE); // Clean up tick tock
+                if (g_hMainWnd == hWnd) {
+                    g_hMainWnd = nullptr;
+                }
                 PostQuitMessage(0);
                 return 0;
             }
@@ -1692,12 +1765,22 @@ namespace WinGUI {
     }
 
     void Stop(void) {
-        // Post a WM_DESTROY message to the main window to clean up
-        if (nullptr != g_hMainWnd) {
-            PostMessage(g_hMainWnd, WM_DESTROY, 0, 0);
-            g_hMainWnd = nullptr;
+        // Ask the GUI thread to tear down its HWND, then join before DLL unload.
+        // Skipping this leaves WndProc registered into freed memory → AV on reinject.
+        HWND hWnd = g_hMainWnd;
+        if (hWnd != nullptr && IsWindow(hWnd)) {
+            PostMessage(hWnd, WM_CLOSE, 0, 0);
+        } else if (g_dwGuiThreadId != 0) {
+            PostThreadMessage(g_dwGuiThreadId, WM_QUIT, 0, 0);
         }
-        g_bGuiInitialized = false; // Reset initialization flag
+
+        if (g_GuiThread.joinable()) {
+            g_GuiThread.join();
+        }
+
+        g_hMainWnd = nullptr;
+        g_bGuiInitialized = false;
+        g_dwGuiThreadId = 0;
         LogMessage("WinGUI", "WinGUI stopped and cleaned up");
     }
 

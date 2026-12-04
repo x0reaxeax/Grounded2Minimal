@@ -1,6 +1,6 @@
 #pragma once
-// Minimal landing page served by the injected DLL.
-// The editable remote UI lives in tools/remote-web/ (run separately against this API).
+// Fallback page when [HttpRemote] UiRoot / tools/remote-web cannot be resolved.
+// Normal inject path serves editable tools/remote-web from disk (see HttpRemote.cpp).
 
 namespace RemoteUiHtml {
 constexpr const char* kIndexHtml =
@@ -21,12 +21,12 @@ li{margin:.35rem 0}
 <body>
 <div class="card">
   <h1>Grounded 2 Remote API</h1>
-  <p>This process hosts the JSON API only. The editable web UI is separate.</p>
+  <p>The editable UI folder was not found. This host is serving the JSON API only.</p>
   <ul>
-    <li>Open <code>tools/remote-web/index.html</code> via a local static server</li>
-    <li>Set API base to this host (example <code>http://HOST:PORT</code>)</li>
-    <li>Paste the console access token</li>
-    <li>Or use <code>?offline=1</code> to work from <code>data/inventory.json</code> without the game</li>
+    <li>Set <code>[HttpRemote] UiRoot=</code> in <code>G2MinimalConfig.ini</code> to your <code>tools/remote-web</code> path (folder with <code>index.html</code>)</li>
+    <li>Or keep the repo layout so the DLL can auto-discover <code>tools/remote-web</code></li>
+    <li>Then reopen <code>http://HOST:PORT/?t=TOKEN</code> from the console</li>
+    <li>Or run <code>tools/remote-web/serve.ps1</code> and point API base at this host</li>
   </ul>
   <p>Endpoints: <code>/api/status</code> <code>/api/catalog</code> <code>/api/items</code> <code>/api/classes</code> <code>/api/spawn</code> <code>/api/summon</code> <code>/api/cheat</code> <code>/api/settings</code> <code>/api/wiki-icon</code></p>
 </div>
