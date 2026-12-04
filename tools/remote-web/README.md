@@ -18,6 +18,8 @@ Open the console URL after inject:
 
 `http://192.168.x.x:8765/?t=TOKEN`
 
+API reference (for this UI or other clients): [docs/HTTP-API.md](../../docs/HTTP-API.md).
+
 ## Repo / development layout
 
 While developing from this repo, the DLL also walks upward looking for:

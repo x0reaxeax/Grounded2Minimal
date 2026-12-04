@@ -16,7 +16,8 @@ However, in case of multiplayer lobbies, only the LOBBY HOST can use this.**
 
 ## Interfaces
  - **Ugly-ass GUI:** A simple window for convenience and abstraction of command line, copypasted straight out of MS Docs Examples.
- - **Phone / LAN Web UI:** After inject, the console prints `http://IP:8765/?t=TOKEN`. The DLL auto-serves the bundled `remote-web/` folder next to `Grounded2Minimal.dll` (repo layout: `tools/remote-web`). No `.ini` path needed. Edit the UI and hard-refresh — no reinject. Disable with `[HttpRemote] Enabled=0` in `G2MinimalConfig.ini`.
+ - **Phone / LAN Web UI:** Browser UI for spawn / summon / cheats / settings from your phone or another PC on the same Wi‑Fi. See [Web UI](#web-ui).
+ - **HTTP API:** Same LAN server the Web UI uses — callable from custom apps/scripts. See [HTTP API](#http-api).
  - **Broken CLI:** With a hand-half-full of commands.
  - **Chat Commands:** If you don't want to ALT-TAB all the time.
 
@@ -34,6 +35,61 @@ However, in case of multiplayer lobbies, only the LOBBY HOST can use this.**
  2. Load into the game. Like actually load into the world, not just main menu.
  3. Inject Grounded2Minimal.dll into `Grounded2Steam-Win64-Shipping.exe` (Steam), or `Grounded2-WinGDK-Shipping.exe` (Xbox Game Pass) using your fave injector.
  4. Enjoy
+
+## Web UI
+
+A mobile-friendly browser UI that talks to the same HTTP API the DLL hosts after inject. Use it from your phone or another computer on the LAN so you don't have to alt-tab to the desktop GUI.
+
+### How it works
+1. After inject, the DLL starts an HTTP server (default port **8765**) and prints a URL + access token to the console, e.g. `http://192.168.x.x:8765/?t=TOKEN`.
+2. It serves the UI from disk at a fixed relative path — **no `.ini` path config needed**:
+   - Release package: `remote-web/` next to `Grounded2Minimal.dll`
+   - Repo / dev: `tools/remote-web/`
+3. Your browser loads that UI (same origin as `/api/*`). The token authenticates spawn / summon / cheat / settings calls. Only the lobby **host** can use those actions.
+4. Icons and friendly names come from the local `remote-web/icons/` + `data/inventory.json` snapshot (no wiki downloads at runtime).
+
+Disable the server with `[HttpRemote] Enabled=0` in `G2MinimalConfig.ini` if you don't want it.
+
+### Using it
+1. Inject while loaded into the world.
+2. On your phone/PC (same Wi‑Fi), open the console URL.
+3. Pick a tab:
+   - **Items** — browse / search the catalog, pick a player, set quantity, spawn
+   - **Summon** — summon creatures / bosses / fun classes
+   - **Cheats** — molars, science, unlocks, god mode, etc.
+   - **Settings** — toggles like Build Anywhere / Handy Gnat
+4. Tips:
+   - Search filters across categories (e.g. `Koi`, `ant armor`, `mint`)
+   - Recents keeps your last spawned items handy
+   - Tap an already-selected item tile again to spawn **1** of it (ignores the quantity box)
+   - The **HOST** / **CLIENT** badge shows whether this session has authority
+
+<p>
+  <img src="screenshots/web-ui-items.png" alt="Web UI — Items" width="32%" />
+  <img src="screenshots/web-ui-search.png" alt="Web UI — Search" width="32%" />
+  <img src="screenshots/web-ui-cheats.png" alt="Web UI — Cheats" width="32%" />
+</p>
+
+### Editing the UI
+Change files under `tools/remote-web`, keep `remote-web/` beside the DLL (or use the repo path), then hard-refresh the browser — no reinject. For offline layout work without the game:
+
+```bash
+cd tools/remote-web
+python3 -m http.server 5500
+```
+
+Open `http://localhost:5500/?offline=1`.
+
+## HTTP API
+
+The injected DLL hosts a small HTTP server on your LAN (default port **8765**). The Web UI is just one client of that API — you can also call it from curl, scripts, or a custom app.
+
+- Console prints the base URL and access token after inject (`http://IP:8765/?t=TOKEN`)
+- All `/api/*` routes require the session token (`?t=`, `X-G2M-Token`, or `Authorization: Bearer`)
+- Spawn / summon / cheat also require lobby **host** authority
+- CORS is open so browser clients on another origin can connect
+
+Full endpoint reference (auth, request/response shapes, cheat IDs, examples): **[docs/HTTP-API.md](docs/HTTP-API.md)**.
 
 ## GUI Usage
 ![GUI](GUIScreenshot.png)  
@@ -197,7 +253,7 @@ File Index:
 * `UnrealUtils.cpp/hpp` - Misc Unreal Engine helper utilities.
 * `PlayerCache.cpp/hpp` - Caching system.
 * `WinGUI.cpp/hpp` - The GUI "implementation" lol.
-* `HttpRemote.cpp/hpp` - Phone/LAN HTTP remote (Winsock API + live static UI from bundled `remote-web/` / repo `tools/remote-web`).
+* `HttpRemote.cpp/hpp` - Phone/LAN HTTP remote (Winsock API + live static UI from bundled `remote-web/` / repo `tools/remote-web`). See [HTTP API](#http-api).
 * `Interpreter.cpp/hpp` - Command line interpreter implementation.
 * `Logging.cpp/hpp` - Logging utilities.
 * `dllmain.cpp` - The main entry and command line interpreter implementation.

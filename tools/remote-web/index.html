@@ -935,10 +935,6 @@
       host.className = 'badge ' + (status.host ? 'on' : 'off');
       host.textContent = status.host ? 'HOST' : 'CLIENT';
       el.appendChild(host);
-      const run = document.createElement('span');
-      run.className = 'badge on';
-      run.textContent = 'REMOTE :' + (status.port || '');
-      el.appendChild(run);
     }
 
     function renderToggles(settings) {
